@@ -25,12 +25,70 @@ export async function api(method, path, { body, token, device, key } = {}) {
 
 export function say(text, isError = false) {
   const box = $('#message');
+  clearTimeout(toastTimer);
+  // Los errores permanecen hasta la siguiente acción; los avisos de éxito se retiran solos.
+  if (text && !isError) toastTimer = setTimeout(() => { box.hidden = true; }, 9000);
+  box.onclick = () => { box.hidden = true; };
+  box.setAttribute('role', isError ? 'alert' : 'status');
   box.textContent = text;
   box.className = isError ? 'error' : 'ok';
   box.hidden = !text;
 }
 
 export const formData = (form) => Object.fromEntries(new FormData(form));
+
+let toastTimer;
+
+/** Marca el botón como ocupado sin deshabilitarlo (la idempotencia la garantiza el servidor). */
+export async function busy(button, task) {
+  button?.setAttribute('aria-busy', 'true');
+  try {
+    return await task();
+  } finally {
+    button?.removeAttribute('aria-busy');
+  }
+}
+
+/** Pide confirmación antes de una acción destructiva. */
+export function ask(title, detail, okLabel) {
+  const dialog = document.createElement('dialog');
+  dialog.innerHTML = `<h3>${esc(title)}</h3><p>${esc(detail)}</p><div class="actions">
+    <button type="button" class="secondary" value="no">Volver</button>
+    <button type="button" class="danger solid" value="yes">${esc(okLabel)}</button></div>`;
+  document.body.append(dialog);
+  dialog.addEventListener('click', (e) => e.target.value && dialog.close(e.target.value));
+  dialog.showModal();
+  return new Promise((resolve) => dialog.addEventListener('close', () => {
+    dialog.remove();
+    resolve(dialog.returnValue === 'yes');
+  }, { once: true }));
+}
+
+/** Añade «Mostrar contraseña» y, en claves nuevas, la lista de requisitos. */
+function enhancePasswords() {
+  for (const input of $$('input[type=password]')) {
+    const wrap = document.createElement('div');
+    wrap.className = 'rules-slot';
+    wrap.innerHTML = '<label class="reveal"><input type="checkbox"> Mostrar contraseña</label>';
+    wrap.querySelector('input').addEventListener('change', (e) => { input.type = e.target.checked ? 'text' : 'password'; });
+    input.closest('label').after(wrap);
+    if (input.autocomplete !== 'new-password') continue;
+    const rules = [
+      ['6 a 8 caracteres', (v) => v.length >= 6 && v.length <= 8],
+      ['Una letra', (v) => /\p{L}/u.test(v)],
+      ['Un número', (v) => /\d/.test(v)],
+      ['Un carácter especial', (v) => /[^\p{L}\d\s]/u.test(v)],
+    ];
+    const list = document.createElement('ul');
+    list.className = 'rules';
+    list.innerHTML = rules.map(([text]) => `<li>${text}</li>`).join('');
+    wrap.append(list);
+    const check = () => rules.forEach(([, ok], i) => list.children[i].classList.toggle('met', ok(input.value)));
+    input.addEventListener('input', check);
+    input.form.addEventListener('reset', () => setTimeout(check));
+  }
+}
+enhancePasswords();
 
 /** Envía un formulario mostrando los errores del servidor. */
 export function onSubmit(form, handler) {
@@ -39,7 +97,7 @@ export function onSubmit(form, handler) {
     say('');
     $$('[aria-invalid]', event.target).forEach((el) => el.removeAttribute('aria-invalid'));
     try {
-      await handler(formData(event.target), event.target);
+      await busy(event.submitter, () => handler(formData(event.target), event.target));
     } catch (error) {
       say(error.message, true);
       if (error.field) event.target.elements[error.field]?.setAttribute('aria-invalid', 'true');

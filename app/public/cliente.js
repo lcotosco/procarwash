@@ -1,4 +1,4 @@
-import { $, $$, api, esc, newKey, say, onSubmit, formData } from './common.js';
+import { $, $$, api, esc, newKey, say, onSubmit, formData, ask, busy } from './common.js';
 import { qrSvg } from './qr.js';
 
 let token = sessionStorage.getItem('clientToken');
@@ -15,6 +15,7 @@ const call = (method, path, body, key) => api(method, `/api/client${path}`, { bo
 function show(view) {
   $$('main > section').forEach((s) => { s.hidden = s.id !== `view-${view}`; });
   $('#logout').hidden = view !== 'home';
+  scrollTo(0, 0);
 }
 
 $$('[data-go]').forEach((b) => b.addEventListener('click', () => { say(''); show(b.dataset.go); }));
@@ -93,8 +94,9 @@ form.addEventListener('submit', async (event) => {
   data.hour = Number(data.hour);
   data.washerId = Number(data.washerId) || null;
   try {
-    if (editing) await call('PUT', `/reservations/${editing.id}`, data);
-    else await call('POST', '/reservations', data, reservationKey);
+    await busy(event.submitter, () => (editing
+      ? call('PUT', `/reservations/${editing.id}`, data)
+      : call('POST', '/reservations', data, reservationKey)));
     say(editing ? 'Reserva actualizada. Se generó un nuevo QR.' : 'Reserva confirmada');
     reservationKey = newKey();
     stopEditing();
@@ -116,6 +118,8 @@ $('#reservations').addEventListener('click', async (event) => {
   if (!action) return;
   const reservation = reservations.find((r) => r.id === Number(id));
   if (action === 'cancel') {
+    const detail = `Reserva del ${formatDate(reservation.date)} a las ${String(reservation.hour).padStart(2, '0')}:00. Perderás este horario.`;
+    if (!await ask('¿Cancelar la reserva?', detail, 'Sí, cancelar')) return;
     try {
       say((await call('DELETE', `/reservations/${id}`)).message);
     } catch (error) {
@@ -134,19 +138,22 @@ $('#reservations').addEventListener('click', async (event) => {
   form.scrollIntoView();
 });
 
+const formatDate = (date) => new Intl.DateTimeFormat('es-PE', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
+  .format(new Date(`${date}T00:00:00Z`));
+
 async function loadReservations() {
   reservations = (await call('GET', '/reservations')).reservations;
   $('#reservations').innerHTML = reservations.map((r) => `
     <li data-id="${r.id}">
       <div>
-        <strong>${esc(r.date)} · ${String(r.hour).padStart(2, '0')}:00</strong>
-        <span class="status">${esc(r.status)}</span>
+        <strong class="when">${esc(formatDate(r.date))} · ${String(r.hour).padStart(2, '0')}:00</strong>
+        <span class="status" data-status="${esc(r.status)}">${esc(r.status)}</span>
         <p>${esc(r.vehicle)} · ${esc(r.package)} · ${esc(r.washer)}</p>
       </div>
       ${r.qr ? `<figure>${qrSvg(r.qr)}<figcaption class="code">${esc(r.qr)}</figcaption></figure>
-        <p><button type="button" data-action="edit" data-id="${r.id}">Modificar</button>
-        <button type="button" data-action="cancel" data-id="${r.id}">Cancelar reserva</button></p>` : ''}
-    </li>`).join('') || '<li>Aún no tienes reservas.</li>';
+        <div class="actions"><button type="button" class="secondary" data-action="edit" data-id="${r.id}">Modificar</button>
+        <button type="button" class="danger" data-action="cancel" data-id="${r.id}">Cancelar reserva</button></div>` : ''}
+    </li>`).join('') || '<li class="empty">Aún no tienes reservas. Elige fecha y horario para crear la primera.</li>';
 }
 
 const refresh = () => Promise.all([loadReservations(), loadSlots()]);

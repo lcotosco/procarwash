@@ -1,4 +1,4 @@
-import { $, $$, api, esc, money, newKey, say, onSubmit } from './common.js';
+import { $, $$, api, esc, money, newKey, say, onSubmit, ask, busy } from './common.js';
 import { enqueue, flush, pending } from './offline.js';
 
 const VIEWS = {
@@ -113,6 +113,7 @@ async function scan(qr) {
   $('#no-damage').hidden = false;
   $('#intake-title').textContent = `Reserva #${result.id}: ${result.vehicle} · ${result.package}`;
   form.hidden = false;
+  form.scrollIntoView({ block: 'nearest' });
 }
 onSubmit('#scan-form', async ({ qr }, form) => {
   $('#intake-form').hidden = true;
@@ -144,7 +145,26 @@ if ('BarcodeDetector' in window) {
   });
 }
 
-$('#intake-form').elements.photos.addEventListener('change', (e) => { $('#no-damage').hidden = e.target.files.length > 0; });
+$('#intake-form').elements.photos.addEventListener('change', (e) => {
+  $('#no-damage').hidden = e.target.files.length > 0;
+  showThumbs([...e.target.files]);
+});
+function showThumbs(files) {
+  $$('#thumbs img').forEach((img) => URL.revokeObjectURL(img.src));
+  $('#thumbs').replaceChildren(...files.filter((f) => f.type.startsWith('image/')).slice(0, 3).map((file) => {
+    const img = new Image();
+    img.src = URL.createObjectURL(file);
+    img.alt = file.name;
+    return img;
+  }));
+}
+const noteCount = () => { $('#note-count').textContent = `${$('#intake-form').elements.note.value.length} / 100`; };
+$('#intake-form').elements.note.addEventListener('input', noteCount);
+$('#intake-form').addEventListener('reset', () => { showThumbs([]); setTimeout(noteCount); });
+// Completa el guion de la placa sin alterar lo que no tenga 6 caracteres.
+$('#plate').addEventListener('change', (e) => {
+  e.target.value = e.target.value.trim().toUpperCase().replace(/^([A-Z0-9]{3}) ?([A-Z0-9]{3})$/, '$1-$2');
+});
 
 const toBase64 = (file) => new Promise((resolve, reject) => {
   const reader = new FileReader();
@@ -193,13 +213,14 @@ async function loadWashing() {
   $('#washing').innerHTML = list.map((a) => {
     const next = FLOW[FLOW.indexOf(a.status) + 1];
     return `<li data-id="${a.id}">
-      <strong>${esc(a.plate)}</strong> <span class="status">${esc(a.status)}</span>
+      <strong class="plate">${esc(a.plate)}</strong> <span class="status" data-status="${esc(a.status)}">${esc(a.status)}</span>
+      <div class="progress" role="img" aria-label="Avance del lavado">${FLOW.map((s, i) => `<span class="${a.status === 'Cerrado' || i <= FLOW.indexOf(a.status) ? 'done' : ''}"></span>`).join('')}</div>
       <p>${esc(a.vehicle)} · ${esc(a.package)} · ${String(a.hour).padStart(2, '0')}:00</p>
       ${next && a.status !== 'Cerrado' ? `<label>Nuevo estado<select>
         ${FLOW.slice(1).map((s) => `<option ${s === next ? 'selected' : 'disabled'}>${s}</option>`).join('')}
       </select></label><button type="button" class="save">Guardar</button>` : ''}
     </li>`;
-  }).join('') || '<li>No tiene atenciones asignadas.</li>';
+  }).join('') || '<li class="empty">No tiene atenciones asignadas.</li>';
 }
 
 $('#washing').addEventListener('click', async (event) => {
@@ -207,10 +228,10 @@ $('#washing').addEventListener('click', async (event) => {
   const item = event.target.closest('li');
   const { id } = item.dataset;
   const status = $('select', item).value;
-  await submit({
+  await busy(event.target, () => submit({
     id: `status:${id}:${status}`, key: `${id}-${status}-${session.username}`,
     path: `/api/staff/attentions/${id}/status`, body: { status },
-  });
+  }));
   await loadWashing();
 });
 
@@ -222,12 +243,20 @@ async function loadCashier() {
   cashierList = (await call('GET', '/cashier')).attentions;
   $('#cashier').innerHTML = cashierList.map((a) => `
     <li data-id="${a.id}">
-      <strong>${esc(a.plate)}</strong> <span class="status">${esc(a.status)}</span> <span class="status">${a.payment}</span>
+      <strong class="plate">${esc(a.plate)}</strong> <span class="status" data-status="${esc(a.status)}">${esc(a.status)}</span> <span class="status" data-status="${a.payment}">${a.payment}</span>
       <p>${esc(a.client)} · ${esc(a.vehicle)} · ${esc(a.package)}</p>
       <p class="total">${money(a.total)}</p>
-      ${a.status === 'Listo para recoger' ? '<label>Efectivo recibido<input type="number" step="0.10" min="0"></label><button type="button" class="pay">Pagar</button>' : ''}
-    </li>`).join('') || '<li>No hay atenciones por cobrar.</li>';
+      ${a.status === 'Listo para recoger' ? '<label>Efectivo recibido<input type="number" inputmode="decimal" step="0.10" min="0"></label><p class="change" aria-live="polite"></p><button type="button" class="pay">Pagar</button>' : ''}
+    </li>`).join('') || '<li class="empty">No hay atenciones por cobrar.</li>';
 }
+
+// Vuelto en vivo mientras se escribe el efectivo.
+$('#cashier').addEventListener('input', (event) => {
+  const item = event.target.closest('li');
+  const { total } = cashierList.find((a) => a.id === Number(item.dataset.id));
+  const cents = Math.round(Number(event.target.value) * 100) - Math.round(total * 100);
+  $('.change', item).textContent = !event.target.value ? '' : cents >= 0 ? `Vuelto: ${money(cents / 100)}` : `Faltan ${money(-cents / 100)}`;
+});
 
 $('#cashier').addEventListener('click', (event) => {
   if (!event.target.classList.contains('pay')) return;
@@ -248,12 +277,13 @@ $('#pay-confirm').addEventListener('click', async () => {
   const data = payment;
   payment = null;
   try {
-    const result = await call('POST', '/payments', data);
+    const result = await busy($('#pay-confirm'), () => call('POST', '/payments', data));
     const r = result.receipt;
     $('#receipt').innerHTML = `<h3>Boleta ${esc(r.number)}</h3><p>${esc(r.date)} · ${esc(r.plate)}</p><p>${esc(r.service)}</p>
       <p>Total ${money(result.total)} · Recibido ${money(result.received)} · Vuelto ${money(result.change)}</p><p>${result.payment}</p>`;
     $('#receipt').hidden = false;
     say('Pago registrado');
+    $('#receipt').scrollIntoView({ block: 'nearest' });
   } catch (error) {
     say(error.message, true);
   }
@@ -262,17 +292,27 @@ $('#pay-confirm').addEventListener('click', async () => {
 });
 
 // ---- Reporte ----
-const table = (title, head, rows) => `<h3>${title}</h3><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead>
-  <tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const table = (title, head, rows) => `<h3>${title}</h3><div class="table-wrap"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead>
+  <tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
 onSubmit('#report-form', async ({ from, to }) => {
   $('#report').innerHTML = '';
   const r = await call('GET', `/report?from=${from}&to=${to}`);
   $('#report').innerHTML = `
-    <p>Total en efectivo: <strong>${money(r.totalCash)}</strong> · Comisiones: <strong>${money(r.totalCommission)}</strong> · Hora de corte: ${esc(r.cutoff)}</p>
+    <p class="card summary">Total en efectivo: <strong>${money(r.totalCash)}</strong> · Comisiones: <strong>${money(r.totalCommission)}</strong> · Hora de corte: ${esc(r.cutoff)}</p>
     ${table('Por paquete', ['Paquete', 'Total'], Object.entries(r.byPackage).map(([k, v]) => [k, money(v)]))}
     ${table('Por día', ['Fecha', 'Total'], r.byDay.map((d) => [d.date, money(d.total)]))}
     ${table('Por lavador', ['Lavador', 'Estado', 'Ventas', 'Comisión'], r.byWasher.map((w) => [w.name, w.status, money(w.sales), money(w.commission)]))}`;
+});
+
+$('#report-form .presets').addEventListener('click', (event) => {
+  const { range } = event.target.dataset;
+  if (range === undefined) return;
+  const form = $('#report-form');
+  const day = (ago) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima' }).format(Date.now() - ago * 86_400_000);
+  form.elements.from.value = day(Number(range));
+  form.elements.to.value = day(0);
+  form.requestSubmit();
 });
 
 // ---- Usuarios ----
@@ -280,11 +320,11 @@ async function loadUsers() {
   const { users } = await call('GET', '/users');
   $('#users').innerHTML = users.map((u) => `
     <li data-id="${u.id}">
-      <strong>${esc(u.names)} ${esc(u.surnames)}</strong> <span class="status">${u.status}</span>
+      <strong>${esc(u.names)} ${esc(u.surnames)}</strong> <span class="status" data-status="${u.status}">${u.status}</span>
       <p>${esc(u.docType)} ${esc(u.docNumber)} · ${u.role} · ${esc(u.email)}</p>
       ${u.status === 'Activo'
-        ? '<button type="button" data-action="deactivate">Dar de baja</button> <button type="button" data-action="reset-password">Restablecer clave</button>'
-        : '<button type="button" data-action="reactivate">Reactivar</button>'}
+        ? '<div class="actions"><button type="button" class="secondary" data-action="reset-password">Restablecer clave</button><button type="button" class="danger" data-action="deactivate">Dar de baja</button></div>'
+        : '<div class="actions"><button type="button" data-action="reactivate">Reactivar</button></div>'}
     </li>`).join('');
 }
 
@@ -298,9 +338,13 @@ onSubmit('#user-form', async (data, form) => {
 $('#users').addEventListener('click', async (event) => {
   const { action } = event.target.dataset;
   if (!action) return;
-  const { id } = event.target.closest('li').dataset;
+  const item = event.target.closest('li');
+  const { id } = item.dataset;
+  const name = $('strong', item).textContent;
+  if (action === 'deactivate' && !await ask(`¿Dar de baja a ${name}?`, 'No podrá ingresar y sus reservas pendientes se reasignarán o cancelarán.', 'Dar de baja')) return;
+  if (action === 'reset-password' && !await ask(`¿Restablecer la clave de ${name}?`, 'Su clave actual dejará de funcionar.', 'Restablecer')) return;
   try {
-    const result = await call('POST', `/users/${id}/${action}`);
+    const result = await busy(event.target, () => call('POST', `/users/${id}/${action}`));
     say(result.message ?? `Usuario ${result.status}`);
     await loadUsers();
   } catch (error) {

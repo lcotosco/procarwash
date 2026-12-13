@@ -2,12 +2,14 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10243e">
+  <link rel="icon" href="logo-mark.svg" type="image/svg+xml">
   <title>Car Wash · Personal</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="staff">
-  <header><h1>Car Wash · Personal</h1><nav id="menu"></nav><button id="logout" type="button" hidden>Salir</button></header>
+  <header><a class="brand" href="index.html" aria-label="Ir al inicio"><img src="logo-mark.svg" alt=""><h1>Personal</h1></a><nav id="menu" aria-label="Secciones"></nav><button id="logout" type="button" hidden>Salir</button></header>
   <main>
     <p id="message" role="status" hidden></p>
     <p id="queue" role="status" hidden></p>
@@ -16,9 +18,9 @@
       <img class="logo" src="logo.svg" alt="CarWash &amp; Detailing">
       <form id="login-form" novalidate>
         <h2>Ingreso del personal</h2>
-        <label>Usuario (número de documento)<input name="username" autocomplete="username"></label>
+        <label>Usuario (número de documento)<input name="username" autocomplete="username" autocapitalize="characters"></label>
         <label>Contraseña<input name="password" type="password" autocomplete="current-password"></label>
-        <label>Código de esta tablet<input name="device"></label>
+        <label>Código de esta tablet<input name="device" autocapitalize="characters" autocomplete="off"><small class="help">Se recuerda en esta tablet después del primer ingreso.</small></label>
         <button>Ingresar</button>
       </form>
     </section>
@@ -26,7 +28,7 @@
     <section id="view-password" hidden>
       <form id="password-form" novalidate>
         <h2>Cambia tu clave temporal</h2>
-        <label>Nueva contraseña (6 a 8, con letra, número y carácter especial)<input name="password" type="password" autocomplete="new-password"></label>
+        <label>Nueva contraseña<input name="password" type="password" autocomplete="new-password"></label>
         <button>Guardar</button>
       </form>
     </section>
@@ -34,34 +36,37 @@
     <section id="view-reception" hidden>
       <form id="scan-form" novalidate>
         <h2>Recepción</h2>
-        <label>Código QR<input name="qr" autocomplete="off"></label>
+        <label>Código QR<input name="qr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escanea o pega el código de la reserva"></label>
         <button>Escanear</button>
-        <button type="button" id="camera" hidden>Usar cámara</button>
+        <button type="button" id="camera" class="secondary" hidden>Usar cámara</button>
         <video id="video" hidden muted playsinline></video>
       </form>
       <form id="intake-form" novalidate hidden>
         <h3 id="intake-title"></h3>
-        <label>Placa (XXX-XXX)<input name="plate" autocomplete="off"></label>
+        <label>Placa (XXX-XXX)<input id="plate" name="plate" autocomplete="off" autocapitalize="characters" placeholder="ABC-123"></label>
         <label>Fotografías de daños (máximo 3, JPEG o PNG de 10 MB)<input name="photos" type="file" accept="image/jpeg,image/png" multiple></label>
+        <div id="thumbs" class="thumbs"></div>
         <p id="no-damage">Sin daños visibles</p>
-        <label>Nota (máximo 100 caracteres)<input name="note" maxlength="100"></label>
+        <label>Nota (máximo 100 caracteres)<input name="note" maxlength="100"><small class="help" id="note-count">0 / 100</small></label>
         <button id="intake-save">Guardar ingreso</button>
       </form>
     </section>
 
     <section id="view-washing" hidden>
       <h2>Mis atenciones</h2>
-      <ul id="washing"></ul>
+      <ul id="washing" class="cards"></ul>
     </section>
 
     <section id="view-cashier" hidden>
       <h2>Caja</h2>
-      <ul id="cashier"></ul>
+      <ul id="cashier" class="cards"></ul>
       <dialog id="pay-dialog">
         <h3>Confirmar pago</h3>
         <dl><dt>Total</dt><dd id="pay-total"></dd><dt>Recibido</dt><dd id="pay-received"></dd><dt>Vuelto</dt><dd id="pay-change"></dd></dl>
-        <button type="button" id="pay-confirm">Confirmar</button>
-        <button type="button" id="pay-cancel" class="link">Volver</button>
+        <div class="actions">
+          <button type="button" id="pay-cancel" class="secondary">Volver</button>
+          <button type="button" id="pay-confirm">Confirmar</button>
+        </div>
       </dialog>
       <div id="receipt" hidden></div>
     </section>
@@ -72,6 +77,11 @@
         <label>Desde<input name="from" type="date"></label>
         <label>Hasta<input name="to" type="date"></label>
         <button>Generar</button>
+        <div class="presets">
+          <button type="button" class="secondary" data-range="0">Hoy</button>
+          <button type="button" class="secondary" data-range="6">Últimos 7 días</button>
+          <button type="button" class="secondary" data-range="29">Últimos 30 días</button>
+        </div>
       </form>
       <div id="report"></div>
     </section>
@@ -87,7 +97,7 @@
         <label>Rol<select name="role"><option>Lavador</option><option>Recepcionista</option><option>Cajero</option><option>Administrador</option></select></label>
         <button>Registrar</button>
       </form>
-      <ul id="users"></ul>
+      <ul id="users" class="cards"></ul>
     </section>
   </main>
   <script type="module" src="personal.js"></script>
