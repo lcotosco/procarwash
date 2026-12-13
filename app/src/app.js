@@ -15,7 +15,7 @@ import { users } from './services/users.js';
 import { notifications } from './services/notifications.js';
 
 const PUBLIC = fileURLToPath(new URL('../public', import.meta.url));
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
 const MAX_BODY = 64 * 1024;
 const MAX_INTAKE_BODY = 45 * 1024 * 1024; // 3 fotos de 10 MB en base64 (solo recepción autenticada)
 

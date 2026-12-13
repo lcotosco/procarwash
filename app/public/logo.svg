@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250" width="360" height="250" role="img" aria-label="CarWash &amp; Detailing">
+  <title>CarWash &amp; Detailing</title>
+  <circle cx="180" cy="82" r="76" fill="#10243e"/>
+  <circle cx="180" cy="82" r="68" fill="none" stroke="#3fb6f0" stroke-width="3"/>
+  <!-- gotas -->
+  <g fill="#3fb6f0">
+    <path d="M150 30c6 9 9 14 9 18a9 9 0 0 1-18 0c0-4 3-9 9-18z"/>
+    <path d="M180 20c7 11 11 17 11 22a11 11 0 0 1-22 0c0-5 4-11 11-22z"/>
+    <path d="M210 30c6 9 9 14 9 18a9 9 0 0 1-18 0c0-4 3-9 9-18z"/>
+  </g>
+  <!-- auto -->
+  <path fill="#fff" d="M124 116v-14c0-6 4-11 10-12l16-3 14-18c3-4 7-6 12-6h22c5 0 10 2 13 6l13 17 8 3c5 2 8 6 8 12v15a4 4 0 0 1-4 4h-9a15 15 0 0 0-30 0h-34a15 15 0 0 0-30 0h-5a4 4 0 0 1-4-4z"/>
+  <path fill="#10243e" d="M160 86l10-13c1-2 3-3 6-3h7v16zM190 70h8c3 0 5 1 7 3l10 13h-25z"/>
+  <g fill="#fff">
+    <circle cx="148" cy="120" r="11"/>
+    <circle cx="212" cy="120" r="11"/>
+  </g>
+  <g fill="#10243e">
+    <circle cx="148" cy="120" r="4"/>
+    <circle cx="212" cy="120" r="4"/>
+  </g>
+  <!-- destellos de detallado -->
+  <g fill="#ffd54a">
+    <path d="M236 52l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+    <path d="M123 66l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+  </g>
+  <g font-family="'Segoe UI', system-ui, Arial, sans-serif" text-anchor="middle">
+    <text x="180" y="204" font-size="46" font-weight="800" fill="#10243e">Car<tspan fill="#0b63ce">Wash</tspan></text>
+    <text x="180" y="234" font-size="19" font-weight="600" letter-spacing="6" fill="#0b63ce">&amp; DETAILING</text>
+  </g>
+</svg>
