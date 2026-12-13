@@ -1,0 +1,12 @@
+{
+  "name": "carwash",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sistema de gestión de Car Wash (HU-01 a HU-08)",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node tests/run.js"
+  }
+}

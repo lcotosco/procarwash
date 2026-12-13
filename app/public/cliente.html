@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Car Wash · Cliente</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="client">
+  <header><h1>Car Wash</h1><button id="logout" type="button" hidden>Salir</button></header>
+  <main>
+    <p id="message" role="status" hidden></p>
+
+    <section id="view-login" hidden>
+      <form id="login-form" novalidate>
+        <h2>Iniciar sesión</h2>
+        <label>Tipo de documento<select name="docType"><option value="DNI">DNI</option><option value="CE">Carnet de Extranjería</option></select></label>
+        <label>Número de documento<input name="docNumber" autocomplete="username"></label>
+        <label>Contraseña<input name="password" type="password" autocomplete="current-password"></label>
+        <button>Ingresar</button>
+      </form>
+      <p><button type="button" data-go="register" class="link">Crear cuenta</button>
+        <button type="button" data-go="recover" class="link">Recuperar contraseña</button></p>
+    </section>
+
+    <section id="view-register" hidden>
+      <form id="register-form" novalidate>
+        <h2>Crear cuenta</h2>
+        <label>Tipo de documento<select name="docType"><option value="DNI">DNI</option><option value="CE">Carnet de Extranjería</option></select></label>
+        <label>Número de documento<input name="docNumber"></label>
+        <label>Nombres<input name="names" maxlength="60"></label>
+        <label>Apellidos<input name="surnames" maxlength="60"></label>
+        <label>Celular<input name="phone" inputmode="numeric"></label>
+        <label>Correo<input name="email" type="email"></label>
+        <label>Contraseña (6 a 8, con letra, número y carácter especial)<input name="password" type="password" autocomplete="new-password"></label>
+        <button id="register-button">Registrar</button>
+      </form>
+      <p><button type="button" data-go="login" class="link">Volver</button></p>
+    </section>
+
+    <section id="view-recover" hidden>
+      <form id="recover-form" novalidate>
+        <h2>Recuperar contraseña</h2>
+        <label>Correo registrado<input name="email" type="email"></label>
+        <button>Enviar enlace</button>
+      </form>
+      <p><button type="button" data-go="login" class="link">Volver</button></p>
+    </section>
+
+    <section id="view-reset" hidden>
+      <form id="reset-form" novalidate>
+        <h2>Nueva contraseña</h2>
+        <label>Contraseña<input name="password" type="password" autocomplete="new-password"></label>
+        <button>Guardar</button>
+      </form>
+      <p><button type="button" data-go="login" class="link">Volver</button></p>
+    </section>
+
+    <section id="view-home" hidden>
+      <label class="check"><input type="checkbox" id="push"> Permitir notificaciones push</label>
+      <form id="reservation-form" novalidate>
+        <h2 id="reservation-title">Nueva reserva</h2>
+        <label>Fecha<input name="date" type="date"></label>
+        <label>Horario<select name="hour" id="hour"></select></label>
+        <label>Vehículo<select name="vehicle"><option>Sedán</option><option>SUV</option><option>Camioneta</option></select></label>
+        <label>Paquete<select name="package"><option>Básico</option><option>Completo</option></select></label>
+        <label>Lavador<select name="washerId" id="washer"></select></label>
+        <button id="reserve-button">Confirmar reserva</button>
+        <button type="button" id="cancel-edit" class="link" hidden>Dejar sin cambios</button>
+      </form>
+      <h2>Mis reservas</h2>
+      <ul id="reservations"></ul>
+    </section>
+  </main>
+  <script type="module" src="cliente.js"></script>
+</body>
+</html>

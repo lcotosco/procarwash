@@ -1,0 +1,8 @@
+node_modules/
+app/data/
+*.db
+*.db-*
+*.log
+.env
+.claude/settings.local.json
+Nuevo documento de texto.txt

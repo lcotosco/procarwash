@@ -1,0 +1,32 @@
+:root { --accent: #0b63ce; --line: #d5dbe3; font-family: system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4f6f9; color: #1b2430; }
+header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 10px 16px; background: #10243e; color: #fff; }
+h1 { font-size: 1.1rem; margin: 0; flex: 1; }
+main { max-width: 640px; margin: 0 auto; padding: 16px; }
+body.staff main { max-width: 900px; }
+form, li, dialog, #receipt, table { background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+form, #receipt { padding: 16px; margin-bottom: 16px; }
+label { display: block; margin: 10px 0; font-size: .9rem; }
+label.check input { width: auto; margin-right: 6px; }
+input, select { display: block; width: 100%; margin-top: 4px; padding: 10px; font: inherit; border: 1px solid var(--line); border-radius: 6px; }
+label.check input { display: inline; }
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #c62828; border-width: 2px; }
+button { padding: 10px 16px; font: inherit; border: 0; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; }
+button.link { background: none; color: var(--accent); text-decoration: underline; }
+nav button { background: #1d3a60; }
+nav button.active { background: var(--accent); }
+ul { list-style: none; padding: 0; }
+li { padding: 12px 16px; margin-bottom: 10px; }
+.status { font-size: .8rem; background: #e7effa; border-radius: 99px; padding: 2px 10px; }
+.total { font-size: 1.4rem; font-weight: 600; margin: 4px 0; }
+.code { font: .75rem ui-monospace, monospace; word-break: break-all; }
+figure { margin: 8px 0; }
+video { width: 100%; }
+table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+th, td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; }
+#message, #queue { padding: 10px 14px; border-radius: 6px; }
+#message.ok { background: #e3f4e6; }
+#message.error { background: #fdeaea; color: #8e1b1b; }
+#queue { background: #fff4d6; }
+[hidden] { display: none !important; }
