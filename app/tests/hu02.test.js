@@ -22,7 +22,7 @@ test('TC-016 Crear reserva y obtener QR', async (t) => {
   const { e, juan, client } = await setup(t);
   const r = await e.book(client, juan, { pack: 'Completo' });
   assert.equal(r.status, 201);
-  assert.match(r.body.qr, /^CW-[0-9a-f]{32}$/);
+  assert.match(r.body.qr, /^CW-[0-9a-f]{24}-[0-9a-f]{16}$/);
   assert.equal(e.reservation(r.body.id).washer_id, juan.id);
   assert.equal(e.count('qr'), 1);
   assert.equal((await slot(e, client, 10)).remaining, 2);

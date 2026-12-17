@@ -61,12 +61,13 @@ test('TC-044 Rechazar saltos, retrocesos y cierre manual', async (t) => {
 
   for (const [from, to, expected] of [
     ['En espera', 'En secado', 409], ['En lavado', 'Listo para recoger', 409], ['En secado', 'En lavado', 409],
-    ['Listo para recoger', 'Cerrado', 403], ['Cerrado', 'En lavado', 409], ['No asistió', 'En lavado', 409],
+    ['Listo para recoger', 'Cerrado', 403],
   ]) {
     const before = e.attention(state[from])?.status;
     assert.equal((await e.move(juan, state[from], to)).status, expected, `${from} -> ${to}`);
     assert.equal(e.attention(state[from])?.status, before);
   }
+  // Cerrado y No asistió se cubren en TC-172: responden 403.
   assert.equal(e.reservation(state['No asistió']).status, 'no_asistio');
 });
 

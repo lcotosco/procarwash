@@ -21,7 +21,14 @@ function show(view) {
 $$('[data-go]').forEach((b) => b.addEventListener('click', () => { say(''); show(b.dataset.go); }));
 
 onSubmit('#register-form', async (data, form) => {
-  const result = await call('POST', '/register', data, registerKey);
+  let result;
+  try {
+    result = await call('POST', '/register', data, registerKey);
+  } catch (error) {
+    // Sin respuesta del servicio: se conserva la misma clave para que el reintento no duplique la cuenta.
+    if (error.offline || error.status >= 500) throw new Error('Error al registrar, vuelva a intentarlo');
+    throw error;
+  }
   say(result.message);
   form.reset();
   registerKey = newKey();
@@ -57,11 +64,15 @@ $('#push').addEventListener('change', async (event) => {
 // ---- Reservas ----
 const form = $('#reservation-form');
 
+let slotsRun = 0;
 async function loadSlots() {
   const date = form.elements.date.value;
   if (!date) return;
-  const previous = form.elements.hour.value;
-  slots = (await call('GET', `/slots?date=${date}`)).slots;
+  const run = ++slotsRun;
+  const fetched = (await call('GET', `/slots?date=${date}`)).slots;
+  if (run !== slotsRun) return; // una consulta más reciente ya está en curso: esta respuesta quedó vieja
+  const previous = form.elements.hour.value; // lo elegido mientras se esperaba la respuesta se conserva
+  slots = fetched;
   $('#hour').innerHTML = slots.map((s) => {
     const mine = editing && editing.date === date && editing.hour === s.hour;
     const full = s.remaining === 0 && !mine;
@@ -141,13 +152,32 @@ $('#reservations').addEventListener('click', async (event) => {
 const formatDate = (date) => new Intl.DateTimeFormat('es-PE', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
   .format(new Date(`${date}T00:00:00Z`));
 
+const clock = (ms) => new Intl.DateTimeFormat('es-PE', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Lima' }).format(ms);
+
 async function loadReservations() {
-  reservations = (await call('GET', '/reservations')).reservations;
+  const cacheKey = 'reservations-cache';
+  let updated = Date.now();
+  let offline = false;
+  try {
+    reservations = (await call('GET', '/reservations')).reservations;
+    localStorage.setItem(cacheKey, JSON.stringify({ reservations, updated }));
+  } catch (error) {
+    if (!error.offline) throw error;
+    const cached = JSON.parse(localStorage.getItem(cacheKey) ?? 'null');
+    if (!cached) throw error;
+    ({ reservations, updated } = cached);
+    offline = true;
+  }
+  $('#updated').hidden = false;
+  $('#updated').textContent = offline
+    ? `Sin conexión. Último estado actualizado a las ${clock(updated)}`
+    : `Actualizado a las ${clock(updated)}`;
   $('#reservations').innerHTML = reservations.map((r) => `
     <li data-id="${r.id}">
       <div>
         <strong class="when">${esc(formatDate(r.date))} · ${String(r.hour).padStart(2, '0')}:00</strong>
         <span class="status" data-status="${esc(r.status)}">${esc(r.status)}</span>
+        ${r.notice === 'AVISO_NO_ENTREGADO' ? '<p class="warn">Tu vehículo está listo para recoger. Acércate a caja.</p>' : ''}
         <p>${esc(r.vehicle)} · ${esc(r.package)} · ${esc(r.washer)}</p>
       </div>
       ${r.qr ? `<figure>${qrSvg(r.qr)}<figcaption class="code">${esc(r.qr)}</figcaption></figure>
@@ -182,7 +212,7 @@ async function listen() {
           await loadReservations();
         }
       }
-    } catch { /* sin red: se reintenta */ }
+    } catch { await loadReservations().catch(() => {}); /* sin red: se muestra el último estado y se reintenta */ }
     await new Promise((resolve) => setTimeout(resolve, 2000));
   }
 }

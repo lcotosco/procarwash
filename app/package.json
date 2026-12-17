@@ -7,6 +7,7 @@
   "engines": { "node": ">=24" },
   "scripts": {
     "start": "node src/server.js",
-    "test": "node tests/run.js"
+    "test": "node tests/run.js",
+    "evidencias": "node tests/run.js --evidencias"
   }
 }

@@ -52,7 +52,7 @@ test('TC-076 Mostrar un rango sin ventas', async (t) => {
 
 test('TC-077 Calcular las comisiones por tipo de vehículo', async (t) => {
   // Las comisiones las calcula el cobro real, no se insertan a mano.
-  const { e, admin, juan, client, report } = await setup(t, '2026-12-09 07:00');
+  const { e, admin, juan, client, report } = await setup(t, '2026-12-09 05:00');
   const reception = await e.staff('Recepcionista');
   const cases = [
     ['Sedán', 'Básico', 15, 1.5], ['Sedán', 'Completo', 30, 3], ['SUV', 'Básico', 20, 2.4],
@@ -71,10 +71,11 @@ test('TC-077 Calcular las comisiones por tipo de vehículo', async (t) => {
 });
 
 test('TC-078 Excluir atenciones no pagadas', async (t) => {
-  const { e, juan, luis, client, report } = await setup(t, '2026-12-09 07:00');
+  const { e, juan, luis, client, report } = await setup(t, '2026-12-09 05:00');
   const reception = await e.staff('Recepcionista');
   e.payment(client, juan, { date: '2026-12-09', hour: 9, ...sedanFull });
   await e.attend('Listo para recoger', { client, washer: luis, reception, date: '2026-12-09', hour: 12, vehicle: 'Camioneta', pack: 'Completo' });
+  e.clock.set('2026-12-09 23:00'); // al cierre del día, con los pagos ya registrados
   const r = await report('2026-12-09');
   assert.deepEqual([r.body.totalCash, r.body.totalCommission], [30, 3]);
 });
@@ -87,7 +88,7 @@ test('TC-079 Cuadrar los totales por todas las vistas', async (t) => {
   const { body } = await report('2026-12-08', '2026-12-09');
   assert.equal(body.totalCash, 55);
   assert.deepEqual(body.byPackage, { 'Básico': 25, 'Completo': 30 });
-  assert.deepEqual(body.byDay, [{ date: '2026-12-08', total: 30 }, { date: '2026-12-09', total: 25 }]);
+  assert.deepEqual(body.byDay, [{ date: '2026-12-08', attentions: 1, total: 30 }, { date: '2026-12-09', attentions: 1, total: 25 }]);
   assert.deepEqual([washer(body, juan.id).sales, washer(body, juan.id).commission], [30, 3]);
   assert.deepEqual([washer(body, luis.id).sales, washer(body, luis.id).commission, washer(body, luis.id).status], [25, 3.75, 'Inactivo']);
   assert.equal(body.totalCommission, 6.75);

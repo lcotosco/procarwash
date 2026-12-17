@@ -91,16 +91,28 @@ function enhancePasswords() {
 enhancePasswords();
 
 /** Envía un formulario mostrando los errores del servidor. */
-export function onSubmit(form, handler) {
+export function onSubmit(form, handler, { disable = false } = {}) {
   $(form).addEventListener('submit', async (event) => {
     event.preventDefault();
+    const button = event.submitter;
+    if (disable && button?.disabled) return;
     say('');
     $$('[aria-invalid]', event.target).forEach((el) => el.removeAttribute('aria-invalid'));
+    // Los botones críticos (reporte, alta de usuarios) se deshabilitan mientras dura la petición.
+    if (disable && button) button.disabled = true;
     try {
-      await busy(event.submitter, () => handler(formData(event.target), event.target));
+      await busy(button, () => handler(formData(event.target), event.target));
     } catch (error) {
       say(error.message, true);
       if (error.field) event.target.elements[error.field]?.setAttribute('aria-invalid', 'true');
+    } finally {
+      if (disable && button) button.disabled = false;
     }
   });
 }
+
+/** Rechaza con "Reintente" si la tarea no responde en `ms`. */
+export const withTimeout = (task, ms = 15_000) => new Promise((resolve, reject) => {
+  const timer = setTimeout(() => reject(new Error('Reintente')), ms);
+  task().then(resolve, reject).finally(() => clearTimeout(timer));
+});

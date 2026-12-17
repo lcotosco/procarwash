@@ -1,4 +1,4 @@
-import { randomBytes, randomInt, scryptSync, timingSafeEqual, createHash } from 'node:crypto';
+import { randomBytes, randomInt, scryptSync, timingSafeEqual, createHash, createHmac } from 'node:crypto';
 
 export class ApiError extends Error {
   constructor(status, code, message, field) {
@@ -9,6 +9,7 @@ export class ApiError extends Error {
 export const fail = (status, code, message, field) => { throw new ApiError(status, code, message, field); };
 
 export const randomToken = () => randomBytes(24).toString('hex');
+export const sign = (secret, text) => createHmac('sha256', secret).update(text).digest('hex').slice(0, 16);
 export const sha256 = (text) => createHash('sha256').update(text).digest('hex');
 
 export function hashPassword(password) {
@@ -28,9 +29,9 @@ export function requirePassword(password) {
   return password;
 }
 
-/** Clave temporal de 8 caracteres. */
+/** Clave temporal de 8 caracteres alfanuméricos (letras y números). */
 export function temporaryPassword() {
-  const sets = ['ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz', '23456789', '#@*$%&'];
+  const sets = ['ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz', '23456789'];
   const all = sets.join('');
   const chars = sets.map((s) => s[randomInt(s.length)]);
   while (chars.length < 8) chars.push(all[randomInt(all.length)]);
@@ -56,7 +57,7 @@ export function requireText(value, field, max = 60) {
 
 export function requireEmail(value) {
   const email = typeof value === 'string' ? value.trim().toLowerCase() : '';
-  if (email.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) fail(422, 'INVALID_EMAIL', 'Correo no válido', 'email');
+  if (email.length > 60 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) fail(422, 'INVALID_EMAIL', 'Correo no válido', 'email');
   return email;
 }
 

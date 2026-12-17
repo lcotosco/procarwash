@@ -1,0 +1,33 @@
+# TC-031: estado final de la base
+
+## reservations (1)
+
+```json
+[
+  {
+    "id": 1,
+    "client_id": 1,
+    "washer_id": 1,
+    "date": "2026-12-15",
+    "hour": 10,
+    "starts_at": 1797346800000,
+    "vehicle": "Sedán",
+    "package": "Básico",
+    "status": "no_asistio",
+    "reverted_until": null
+  }
+]
+```
+
+## attentions (0)
+
+```json
+[]
+```
+
+## payments (0)
+
+```json
+[]
+```
+

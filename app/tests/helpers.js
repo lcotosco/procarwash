@@ -5,6 +5,8 @@ import { fakeClock, slotStart, MINUTE } from '../src/clock.js';
 import { createProviders } from '../src/providers.js';
 import { hashPassword } from '../src/util.js';
 
+import { recorder } from './evidence.js';
+
 export { assert };
 export const DATE = '2026-12-15';
 export const PASSWORD = 'Lava@202';
@@ -31,7 +33,12 @@ export async function env(t, start = '2026-12-14 08:00') {
   const url = await app.listen(0);
   const port = Number(new URL(url).port);
   let up = true;
-  t.after(async () => { if (up) await app.stop(); db.close(); });
+  const evidence = recorder(t.name);
+  t.after(async () => {
+    if (up) await app.stop();
+    evidence?.write(db, logs);
+    db.close();
+  });
 
   const e = {
     db, clock, providers, logs, url,
@@ -51,7 +58,9 @@ export async function env(t, start = '2026-12-14 08:00') {
       if (device) headers['x-device-id'] = device;
       if (key) headers['idempotency-key'] = key;
       const response = await fetch(url + path, { method, headers, body: body && JSON.stringify(body) });
-      return { status: response.status, body: await response.json().catch(() => ({})) };
+      const result = { status: response.status, body: await response.json().catch(() => ({})) };
+      evidence?.call(method, path, body, result);
+      return result;
     },
 
     count: (table, where = '1') => db.get(`SELECT COUNT(*) n FROM ${table} WHERE ${where}`).n,

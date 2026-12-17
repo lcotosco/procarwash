@@ -41,6 +41,12 @@
         <button type="button" id="camera" class="secondary" hidden>Usar cámara</button>
         <video id="video" hidden muted playsinline></video>
       </form>
+      <form id="search-form" novalidate>
+        <h3>¿El QR no se lee?</h3>
+        <label>Documento del cliente<input name="doc" autocomplete="off" autocapitalize="characters"></label>
+        <button>Buscar reservas</button>
+      </form>
+      <ul id="search-results" class="cards"></ul>
       <form id="intake-form" novalidate hidden>
         <h3 id="intake-title"></h3>
         <label>Placa (XXX-XXX)<input id="plate" name="plate" autocomplete="off" autocapitalize="characters" placeholder="ABC-123"></label>
@@ -59,6 +65,13 @@
 
     <section id="view-cashier" hidden>
       <h2>Caja</h2>
+      <form id="cashier-filter" novalidate>
+        <label>Placa<input name="plate" autocomplete="off" autocapitalize="characters" placeholder="ABC-123"></label>
+        <label>Hora de la reserva<select name="hour"><option value="">Todas</option>
+          <option value="9">09:00</option><option value="10">10:00</option><option value="11">11:00</option><option value="12">12:00</option>
+          <option value="15">15:00</option><option value="16">16:00</option><option value="17">17:00</option></select></label>
+        <button>Buscar</button>
+      </form>
       <ul id="cashier" class="cards"></ul>
       <dialog id="pay-dialog">
         <h3>Confirmar pago</h3>
@@ -84,6 +97,26 @@
         </div>
       </form>
       <div id="report"></div>
+    </section>
+
+    <section id="view-admin" hidden>
+      <h2>Administración</h2>
+      <h3>Reservas "No asistió"</h3>
+      <ul id="no-shows" class="cards"></ul>
+      <h3>Atenciones en curso</h3>
+      <ul id="open-attentions" class="cards"></ul>
+      <form id="incident-form" novalidate>
+        <h3>Incidencia de caja</h3>
+        <label>Motivo<input name="reason" maxlength="100" placeholder="Caída de internet 6 min"></label>
+        <button>Registrar incidencia</button>
+      </form>
+      <ul id="incidents" class="cards"></ul>
+      <form id="device-form" novalidate>
+        <h3>Tablets reconocidas</h3>
+        <label>Código de la tablet<input name="id" autocapitalize="characters" autocomplete="off" placeholder="TAB-05"></label>
+        <button>Registrar tablet</button>
+      </form>
+      <ul id="devices" class="cards"></ul>
     </section>
 
     <section id="view-users" hidden>

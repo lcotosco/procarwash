@@ -91,7 +91,7 @@ async function windowCase(t, times, expected) {
     e.clock.set(`${DATE} ${at}`);
     assert.equal((await e.scan(reception, qrs[i])).status, expected, at);
   }
-  assert.equal(e.count('attentions'), expected === 200 ? 2 : 0);
+  assert.equal(e.count('attentions'), 0, 'el escaneo solo valida: el ingreso se crea al guardar');
 }
 test('TC-051 Aceptar escaneo en los bordes de la ventana', (t) => windowCase(t, ['09:45', '10:10'], 200));
 test('TC-052 Rechazar escaneo fuera de la ventana', (t) => windowCase(t, ['09:44', '10:11'], 422));
@@ -100,15 +100,19 @@ test('TC-053 Rechazar QR reutilizado', async (t) => {
   const { e, reception, r, scan } = await scanned(t);
   assert.equal((await e.intake(reception, scan)).status, 201);
   const again = await e.scan(reception, r.qr);
-  assert.deepEqual([again.status, again.body.code, again.body.message], [409, 'QR_ALREADY_USED', 'QR no disponible']);
+  assert.deepEqual([again.status, again.body.code, again.body.message], [422, 'QR_ALREADY_USED', 'QR no disponible']);
 });
 
-test('TC-054 Crear una atención ante escaneo en dos tablets', async (t) => {
+test('TC-054 Crear una sola atención ante escaneo en dos tablets', async (t) => {
   const { e, reception, r } = await reserved(t);
   const second = await e.staff('Recepcionista', { device: 'TAB-2' });
-  const results = await Promise.all([e.scan(reception, r.qr), e.scan(second, r.qr)]);
-  assert.deepEqual(results.map((x) => x.status).sort(), [200, 409]);
-  assert.equal(results.find((x) => x.status === 409).body.message, 'QR no disponible');
+  // Escanear no consume el QR: ambas tablets pueden leerlo.
+  const scans = await Promise.all([e.scan(reception, r.qr), e.scan(second, r.qr)]);
+  assert.deepEqual(scans.map((x) => x.status), [200, 200]);
+  // El QR se consume al guardar: solo un ingreso se crea.
+  const saves = await Promise.all([e.intake(reception, scans[0].body), e.intake(second, scans[1].body)]);
+  assert.deepEqual(saves.map((x) => x.status).sort(), [201, 422]);
+  assert.equal(saves.find((x) => x.status === 422).body.message, 'QR no disponible');
   assert.equal(e.count('attentions'), 1);
 });
 
@@ -119,7 +123,8 @@ uiTest('TC-055 Exigir la placa', async (t, browser) => {
   await page.click('#intake-save');
   await page.see('#message', 'Para continuar, debe ingresar placa del automóvil');
   assert.equal(await page.visible('#intake-form'), true);
-  assert.equal(e.attention(r.id).status, 'Ingreso pendiente');
+  assert.equal(e.attention(r.id), undefined, 'sin placa no se crea la atención');
+  assert.equal(e.reservation(r.id).status, 'reservada');
 });
 
 test('TC-056 Validar longitud y formato de la placa', async (t) => {
@@ -215,7 +220,7 @@ uiTest('TC-106 Crear una sola atención ante doble Guardar sin conexión', async
   assert.equal(e.count('history', `reservation_id = ${r.id}`), 1);
 });
 
-uiTest('TC-107 Rechazar el reescaneo tras un ingreso abandonado', async (t, browser) => {
+uiTest('TC-107 Permitir el reescaneo tras un ingreso abandonado', async (t, browser) => {
   const { e, reception, r } = await reserved(t);
   const second = await e.staff('Recepcionista', { device: 'TAB-2' });
   const page = await staffLogin(e, browser, reception);
@@ -223,20 +228,25 @@ uiTest('TC-107 Rechazar el reescaneo tras un ingreso abandonado', async (t, brow
   await page.waitFor("!document.querySelector('#intake-form').hidden");
   await page.reload(); // cerrar la app sin guardar
   assert.equal(await page.visible('#intake-form'), false);
+  // El QR sigue disponible dentro de la ventana: se puede volver a escanear, aquí o en otra tablet.
   await scanOnScreen(page, r.qr);
-  await page.see('#message', 'QR no disponible');
+  await page.waitFor("!document.querySelector('#intake-form').hidden");
   const other = await staffLogin(e, browser, second);
   await scanOnScreen(other, r.qr);
-  await other.see('#message', 'QR no disponible');
-  assert.equal(e.attention(r.id).status, 'Ingreso pendiente');
-  // Sin el ticket del escaneo tampoco se puede forzar el ingreso por API.
-  assert.equal((await e.intake(reception, { id: r.id })).status, 409);
+  await other.waitFor("!document.querySelector('#intake-form').hidden");
+  assert.equal(e.count('attentions'), 0);
+  // Sin el ticket del escaneo no se puede forzar el ingreso por API.
+  assert.equal((await e.intake(reception, { id: r.id })).status, 422);
+  e.clock.set(`${DATE} 10:11`);
+  assert.equal((await e.scan(reception, r.qr)).body.message, 'QR fuera del horario de atención');
 });
 
 test('TC-109 Permitir recepción y caja al administrador', async (t) => {
   const { e, client, juan, luis, reception } = await setup(t);
   const admin = await e.staff('Administrador');
+  e.clock.set(`${DATE} 05:30`);
   const ready = await e.attend('Listo para recoger', { client, washer: luis, reception, hour: 9 });
+  e.clock.set(`${DATE} 06:30`);
   const r = await e.booked(client, juan);
   e.clock.set(`${DATE} 10:00`);
   const scan = await e.scan(admin, r.qr);

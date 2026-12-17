@@ -37,7 +37,7 @@ export function createApp({ db = openDb(), clock = systemClock(), providers, log
   const notify = notifications({ db, clock, providers, realtime });
   const account = auth({ db, clock, providers, baseUrl: () => url });
   const booking = reservations({ db, clock });
-  const ops = operations({ db, clock, realtime, notify });
+  const ops = operations({ db, clock, realtime, notify, providers, booking });
   const report = reports({ db, clock });
   const admin = users({ db, clock, providers, notify, booking });
 
@@ -62,15 +62,30 @@ export function createApp({ db = openDb(), clock = systemClock(), providers, log
     ['POST', '/api/staff/login', null, (c) => account.loginStaff(c.body, c.device)],
     ['POST', '/api/staff/password', STAFF, (c) => account.changeStaffPassword(c.user, c.body)],
     ['POST', '/api/staff/scan', RECEPTION, (c) => ops.scan(c.user, c.body)],
+    ['GET', '/api/staff/reservations/search', RECEPTION, (c) => ops.search(c.user, c.query)],
+    ['GET', '/api/staff/no-shows', ADMIN, () => ops.noShows()],
+    ['POST', '/api/staff/reservations/:id/revert-no-show', ADMIN, (c) => ops.revertNoShow(c.user, c.params.id)],
     ['POST', '/api/staff/attentions/:id/intake', RECEPTION, (c) => ops.intake(c.user, c.params.id, c.body, c.key)],
     ['GET', '/api/staff/attentions/:id', RECEPTION, (c) => ops.getAttention(c.params.id)],
     ['GET', '/api/staff/my-attentions', ['Lavador'], (c) => ops.myAttentions(c.user)],
     ['POST', '/api/staff/attentions/:id/status', ['Lavador'], (c) => ops.changeStatus(c.user, c.params.id, c.body, c.key)],
-    ['GET', '/api/staff/cashier', CASHIER, () => ops.cashierList()],
-    ['POST', '/api/staff/payments', CASHIER, (c) => ops.pay(c.user, c.body)],
+    ['POST', '/api/staff/attentions/:id/correct', ADMIN, (c) => ops.correct(c.user, c.params.id, c.body)],
+    ['GET', '/api/staff/attentions/:id/corrections', ADMIN, (c) => ops.corrections(c.params.id)],
+    ['GET', '/api/staff/open-attentions', ADMIN, () => ops.openAttentions()],
+    ['POST', '/api/staff/attentions/:id/notified', CASHIER, (c) => ops.confirmNotified(c.user, c.params.id)],
+    ['GET', '/api/staff/cashier', CASHIER, (c) => ops.cashierList(c.query)],
+    ['POST', '/api/staff/payments', CASHIER, (c) => ops.pay(c.user, c.body, c.key)],
+    ['GET', '/api/staff/payments/:id/receipt', CASHIER, (c) => ops.receipt(c.user, c.params.id)],
+    ['POST', '/api/staff/payments/:id/reprint', CASHIER, (c) => ops.reprint(c.user, c.params.id)],
+    ['POST', '/api/staff/incidents', ADMIN, (c) => ops.incident(c.user, c.body)],
+    ['GET', '/api/staff/incidents', ADMIN, () => ops.incidents()],
     ['GET', '/api/staff/report', ADMIN, (c) => report.sales(c.query)],
     ['GET', '/api/staff/users', ADMIN, () => admin.list()],
-    ['POST', '/api/staff/users', ADMIN, (c) => admin.create(c.body)],
+    ['POST', '/api/staff/users', ADMIN, (c) => admin.create(c.body, c.key)],
+    ['POST', '/api/staff/users/:id/resend-invitation', ADMIN, (c) => admin.resendInvitation(c.params.id)],
+    ['GET', '/api/staff/devices', ADMIN, () => admin.devices()],
+    ['POST', '/api/staff/devices', ADMIN, (c) => admin.registerDevice(c.body)],
+    ['POST', '/api/staff/devices/revoke', ADMIN, (c) => admin.revokeDevice(c.body)],
     ['POST', '/api/staff/users/:id/deactivate', ADMIN, (c) => admin.deactivate(c.params.id)],
     ['POST', '/api/staff/users/:id/reactivate', ADMIN, (c) => admin.reactivate(c.params.id)],
     ['POST', '/api/staff/users/:id/reset-password', ADMIN, (c) => admin.resetPassword(c.params.id)],
@@ -80,7 +95,7 @@ export function createApp({ db = openDb(), clock = systemClock(), providers, log
   }));
 
   // Recursos inalterables: cualquier intento de cambiarlos responde 405.
-  const IMMUTABLE = [/^\/api\/staff\/attentions\/\d+\/photos(\/\d+)?$/, /^\/api\/staff\/payments\/\d+$/];
+  const IMMUTABLE = [/^\/api\/staff\/attentions\/\d+\/(photos|notes?)(\/\d+)?$/, /^\/api\/staff\/payments\/\d+$/];
 
   async function readBody(req, limit) {
     const chunks = [];
@@ -101,7 +116,10 @@ export function createApp({ db = openDb(), clock = systemClock(), providers, log
   async function handleApi(req, res, parsed) {
     const token = req.headers.authorization?.replace(/^Bearer /, '');
     const device = req.headers['x-device-id'];
-    booking.sweepNoShows();
+    // La inasistencia se registra al consultar desde la app del cliente y con la tarea periódica;
+    // el escaneo en recepción evalúa la ventana con la hora exacta.
+    // El escaneo y la búsqueda manual evalúan la ventana con la hora exacta, antes de registrar la inasistencia.
+    if (!/^\/api\/staff\/(scan|reservations\/search)$/.test(parsed.pathname)) booking.sweepNoShows();
 
     if (req.method === 'GET' && parsed.pathname === '/api/client/events') {
       const user = account.authenticate(token, device);

@@ -1,5 +1,5 @@
 // Permite abrir la app de la tablet sin conexión (solo archivos estáticos, nunca la API).
-const CACHE = 'carwash-v3';
+const CACHE = 'carwash-v4';
 const FILES = ['personal.html', 'personal.js', 'common.js', 'offline.js', 'styles.css', 'logo.svg', 'logo-mark.svg'];
 
 self.addEventListener('install', (event) => {

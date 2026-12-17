@@ -82,7 +82,7 @@ test('TC-038 Enviar SMS si falla el proveedor de push', async (t) => {
 test('TC-039 No duplicar el aviso ante reprocesos', async (t) => {
   const { e, client, r, ready } = await setup(t);
   await ready();
-  e.app.notify.ready(`ready:${r.id}`, client.id);
+  e.app.notify.ready(r.id, client.id);
   await e.clock.advance(60_000);
   assert.deepEqual(sent(e), [1, 0]);
 });

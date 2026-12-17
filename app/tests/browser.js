@@ -54,6 +54,10 @@ export async function launch() {
       const cdp = (method, params) => send(method, params, sessionId);
       await cdp('Runtime.enable');
       await cdp('DOM.enable');
+      // Sin animaciones, para que las capturas de evidencia no salgan a medio dibujar.
+      if (process.env.EVIDENCIAS === '1') {
+        await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+      }
 
       const page = {
         async eval(expression) {
@@ -100,6 +104,8 @@ export async function launch() {
               el.dispatchEvent(new Event('change', { bubbles: true })); })()`);
           }
         },
+        resize: (width, height) => cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 768 }),
+        screenshot: async ({ full = false } = {}) => Buffer.from((await cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: full })).data, 'base64'),
         async upload(selector, files) {
           const { root } = await cdp('DOM.getDocument');
           const { nodeId } = await cdp('DOM.querySelector', { nodeId: root.nodeId, selector });

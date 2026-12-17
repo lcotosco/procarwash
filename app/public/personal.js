@@ -1,4 +1,4 @@
-import { $, $$, api, esc, money, newKey, say, onSubmit, ask, busy } from './common.js';
+import { $, $$, api, esc, money, newKey, say, onSubmit, ask, busy, withTimeout } from './common.js';
 import { enqueue, flush, pending } from './offline.js';
 
 const VIEWS = {
@@ -6,6 +6,7 @@ const VIEWS = {
   washing: { label: 'Lavado', roles: ['Lavador'], load: loadWashing },
   cashier: { label: 'Caja', roles: ['Cajero', 'Administrador'], load: loadCashier },
   report: { label: 'Reporte', roles: ['Administrador'] },
+  admin: { label: 'Administración', roles: ['Administrador'], load: loadAdmin },
   users: { label: 'Usuarios', roles: ['Administrador'], load: loadUsers },
 };
 const FLOW = ['En espera', 'En lavado', 'En secado', 'Listo para recoger'];
@@ -105,8 +106,8 @@ async function submit(op) {
 }
 
 // ---- Recepción ----
-async function scan(qr) {
-  const result = await call('POST', '/scan', { qr });
+async function scan(qr, reservationId) {
+  const result = await call('POST', '/scan', reservationId ? { reservationId } : { qr });
   scanned = { ...result, key: newKey() };
   const form = $('#intake-form');
   form.reset();
@@ -119,6 +120,23 @@ onSubmit('#scan-form', async ({ qr }, form) => {
   $('#intake-form').hidden = true;
   await scan(qr.trim());
   form.reset();
+});
+
+onSubmit('#search-form', async ({ doc }) => {
+  const { reservations } = await call('GET', `/reservations/search?doc=${encodeURIComponent(doc.trim())}`);
+  $('#search-results').innerHTML = reservations.map((r) => `<li data-id="${r.id}">
+    <strong>${String(r.hour).padStart(2, '0')}:00 · ${esc(r.vehicle)} · ${esc(r.package)}</strong>
+    <p>Lavador: ${esc(r.washer)}</p><button type="button" class="pick">Elegir</button></li>`).join('')
+    || '<li class="empty">El cliente no tiene reservas disponibles para ingresar.</li>';
+});
+$('#search-results').addEventListener('click', async (event) => {
+  if (!event.target.classList.contains('pick')) return;
+  try {
+    await scan(null, Number(event.target.closest('li').dataset.id));
+    $('#search-results').replaceChildren();
+  } catch (error) {
+    say(error.message, true);
+  }
 });
 
 if ('BarcodeDetector' in window) {
@@ -208,11 +226,11 @@ async function loadWashing() {
   // Los cambios en cola se muestran como estado local.
   for (const op of await pending()) {
     const item = op.username === session.username && list.find((a) => op.path === `/api/staff/attentions/${a.id}/status`);
-    if (item) item.status = op.body.status;
+    if (item) { item.status = op.body.status; item.version = (item.version ?? 1) + 1; }
   }
   $('#washing').innerHTML = list.map((a) => {
     const next = FLOW[FLOW.indexOf(a.status) + 1];
-    return `<li data-id="${a.id}">
+    return `<li data-id="${a.id}" data-version="${a.version ?? ''}">
       <strong class="plate">${esc(a.plate)}</strong> <span class="status" data-status="${esc(a.status)}">${esc(a.status)}</span>
       <div class="progress" role="img" aria-label="Avance del lavado">${FLOW.map((s, i) => `<span class="${a.status === 'Cerrado' || i <= FLOW.indexOf(a.status) ? 'done' : ''}"></span>`).join('')}</div>
       <p>${esc(a.vehicle)} · ${esc(a.package)} · ${String(a.hour).padStart(2, '0')}:00</p>
@@ -226,25 +244,31 @@ async function loadWashing() {
 $('#washing').addEventListener('click', async (event) => {
   if (!event.target.classList.contains('save')) return;
   const item = event.target.closest('li');
-  const { id } = item.dataset;
+  const { id, version } = item.dataset;
   const status = $('select', item).value;
   await busy(event.target, () => submit({
     id: `status:${id}:${status}`, key: `${id}-${status}-${session.username}`,
-    path: `/api/staff/attentions/${id}/status`, body: { status },
+    path: `/api/staff/attentions/${id}/status`, body: { status, version: Number(version) || undefined },
   }));
   await loadWashing();
 });
+
+// La lista del lavador se actualiza sola cuando recepción confirma un ingreso o el administrador corrige.
+setInterval(() => { if (session && current === 'washing' && !document.hidden) loadWashing().catch(() => {}); }, 2000);
 
 // ---- Caja ----
 let cashierList = [];
 let payment = null;
 
 async function loadCashier() {
-  cashierList = (await call('GET', '/cashier')).attentions;
+  const { plate, hour } = Object.fromEntries(new FormData($('#cashier-filter')));
+  const query = new URLSearchParams({ plate: plate.trim(), hour }).toString();
+  cashierList = (await call('GET', `/cashier?${query}`)).attentions;
   $('#cashier').innerHTML = cashierList.map((a) => `
     <li data-id="${a.id}">
       <strong class="plate">${esc(a.plate)}</strong> <span class="status" data-status="${esc(a.status)}">${esc(a.status)}</span> <span class="status" data-status="${a.payment}">${a.payment}</span>
-      <p>${esc(a.client)} · ${esc(a.vehicle)} · ${esc(a.package)}</p>
+      <p>${esc(a.client)} · ${esc(a.vehicle)} · ${esc(a.package)} · ${String(a.hour).padStart(2, '0')}:00</p>
+      ${a.unnotified ? '<p class="warn">⚠ Cliente sin notificar <button type="button" class="secondary notified">Avisé al cliente</button></p>' : ''}
       <p class="total">${money(a.total)}</p>
       ${a.status === 'Listo para recoger' ? '<label>Efectivo recibido<input type="number" inputmode="decimal" step="0.10" min="0"></label><p class="change" aria-live="polite"></p><button type="button" class="pay">Pagar</button>' : ''}
     </li>`).join('') || '<li class="empty">No hay atenciones por cobrar.</li>';
@@ -258,7 +282,18 @@ $('#cashier').addEventListener('input', (event) => {
   $('.change', item).textContent = !event.target.value ? '' : cents >= 0 ? `Vuelto: ${money(cents / 100)}` : `Faltan ${money(-cents / 100)}`;
 });
 
-$('#cashier').addEventListener('click', (event) => {
+onSubmit('#cashier-filter', () => loadCashier());
+
+$('#cashier').addEventListener('click', async (event) => {
+  if (event.target.classList.contains('notified')) {
+    try {
+      await call('POST', `/attentions/${event.target.closest('li').dataset.id}/notified`);
+      await loadCashier();
+    } catch (error) {
+      say(error.message, true);
+    }
+    return;
+  }
   if (!event.target.classList.contains('pay')) return;
   const item = event.target.closest('li');
   const attention = cashierList.find((a) => a.id === Number(item.dataset.id));
@@ -279,8 +314,9 @@ $('#pay-confirm').addEventListener('click', async () => {
   try {
     const result = await busy($('#pay-confirm'), () => call('POST', '/payments', data));
     const r = result.receipt;
-    $('#receipt').innerHTML = `<h3>Boleta ${esc(r.number)}</h3><p>${esc(r.date)} · ${esc(r.plate)}</p><p>${esc(r.service)}</p>
-      <p>Total ${money(result.total)} · Recibido ${money(result.received)} · Vuelto ${money(result.change)}</p><p>${result.payment}</p>`;
+    $('#receipt').innerHTML = `<h3>Boleta ${esc(r.number)}</h3><p>${esc(r.date)} · ${esc(r.document)} · ${esc(r.plate)}</p><p>${esc(r.service)}</p>
+      <p>Total ${money(result.total)} · Recibido ${money(result.received)} · Vuelto ${money(result.change)}</p><p>${result.payment}</p>
+      ${result.receiptStatus === 'PENDIENTE_REIMPRESION' ? `<p class="warn">La boleta quedó pendiente de reimpresión.</p><button type="button" class="secondary" id="reprint" data-id="${result.id}">Reimprimir</button>` : ''}`;
     $('#receipt').hidden = false;
     say('Pago registrado');
     $('#receipt').scrollIntoView({ block: 'nearest' });
@@ -291,19 +327,32 @@ $('#pay-confirm').addEventListener('click', async () => {
   await loadCashier();
 });
 
+$('#receipt').addEventListener('click', async (event) => {
+  if (event.target.id !== 'reprint') return;
+  try {
+    await call('POST', `/payments/${event.target.dataset.id}/reprint`);
+    $('#receipt .warn')?.remove();
+    event.target.remove();
+    say('Boleta emitida');
+  } catch (error) {
+    say(error.message, true);
+  }
+});
+
 // ---- Reporte ----
 const table = (title, head, rows) => `<h3>${title}</h3><div class="table-wrap"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead>
   <tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
 onSubmit('#report-form', async ({ from, to }) => {
   $('#report').innerHTML = '';
-  const r = await call('GET', `/report?from=${from}&to=${to}`);
+  const r = await withTimeout(() => call('GET', `/report?from=${from}&to=${to}`));
   $('#report').innerHTML = `
     <p class="card summary">Total en efectivo: <strong>${money(r.totalCash)}</strong> · Comisiones: <strong>${money(r.totalCommission)}</strong> · Hora de corte: ${esc(r.cutoff)}</p>
+    ${r.message ? `<p class="empty">${esc(r.message)}</p>` : ''}
     ${table('Por paquete', ['Paquete', 'Total'], Object.entries(r.byPackage).map(([k, v]) => [k, money(v)]))}
-    ${table('Por día', ['Fecha', 'Total'], r.byDay.map((d) => [d.date, money(d.total)]))}
-    ${table('Por lavador', ['Lavador', 'Estado', 'Ventas', 'Comisión'], r.byWasher.map((w) => [w.name, w.status, money(w.sales), money(w.commission)]))}`;
-});
+    ${table('Por día', ['Fecha', 'Atenciones', 'Total'], r.byDay.map((d) => [d.date, d.attentions ?? '', money(d.total)]))}
+    ${table('Por lavador', ['Lavador', 'Estado', 'Atenciones', 'Ventas', 'Comisión'], r.byWasher.map((w) => [w.name, w.status, w.attentions, money(w.sales), money(w.commission)]))}`;
+}, { disable: true });
 
 $('#report-form .presets').addEventListener('click', (event) => {
   const { range } = event.target.dataset;
@@ -321,19 +370,24 @@ async function loadUsers() {
   $('#users').innerHTML = users.map((u) => `
     <li data-id="${u.id}">
       <strong>${esc(u.names)} ${esc(u.surnames)}</strong> <span class="status" data-status="${u.status}">${u.status}</span>
-      <p>${esc(u.docType)} ${esc(u.docNumber)} · ${u.role} · ${esc(u.email)}</p>
+      <p>${esc(u.docType)} ${esc(u.docNumber)} · ${u.role} · ${esc(u.email)}${u.invitation === 'PENDIENTE_ENVIO' ? ' · Invitación pendiente de envío' : ''}</p>
       ${u.status === 'Activo'
-        ? '<div class="actions"><button type="button" class="secondary" data-action="reset-password">Restablecer clave</button><button type="button" class="danger" data-action="deactivate">Dar de baja</button></div>'
+        ? `<div class="actions">${u.invitation === 'PENDIENTE_ENVIO' ? '<button type="button" data-action="resend-invitation">Reenviar accesos</button>' : ''}<button type="button" class="secondary" data-action="reset-password">Restablecer clave</button><button type="button" class="danger" data-action="deactivate">Dar de baja</button></div>`
         : '<div class="actions"><button type="button" data-action="reactivate">Reactivar</button></div>'}
     </li>`).join('');
 }
 
+let userKey = newKey();
+$('#user-form').addEventListener('input', () => { userKey = newKey(); });
 onSubmit('#user-form', async (data, form) => {
-  await call('POST', '/users', data);
+  const result = await call('POST', '/users', data, userKey);
   form.reset();
+  userKey = newKey();
   await loadUsers();
-  say('Usuario registrado. Los accesos se enviaron por correo.');
-});
+  say(result.invitation === 'PENDIENTE_ENVIO'
+    ? 'Usuario registrado, pero el correo no salió. Usa "Reenviar accesos".'
+    : 'Usuario registrado. Los accesos se enviaron por correo.');
+}, { disable: true });
 
 $('#users').addEventListener('click', async (event) => {
   const { action } = event.target.dataset;
@@ -345,12 +399,64 @@ $('#users').addEventListener('click', async (event) => {
   if (action === 'reset-password' && !await ask(`¿Restablecer la clave de ${name}?`, 'Su clave actual dejará de funcionar.', 'Restablecer')) return;
   try {
     const result = await busy(event.target, () => call('POST', `/users/${id}/${action}`));
-    say(result.message ?? `Usuario ${result.status}`);
+    say(result.message ?? (result.status ? `Usuario ${result.status}` : 'Accesos reenviados'));
     await loadUsers();
   } catch (error) {
     if (error.status === 401) return end('La sesión terminó');
     say(error.message, true);
   }
+});
+
+// ---- Administración ----
+async function loadAdmin() {
+  const [noShows, open, incidents, devices] = await Promise.all([
+    call('GET', '/no-shows'), call('GET', '/open-attentions'), call('GET', '/incidents'), call('GET', '/devices')]);
+  const hour = (h) => `${String(h).padStart(2, '0')}:00`;
+  $('#no-shows').innerHTML = noShows.reservations.map((r) => `<li data-id="${r.id}">
+    <strong>${esc(r.client)} · ${esc(r.date)} ${hour(r.hour)}</strong><p>${esc(r.vehicle)} · ${esc(r.package)}</p>
+    <button type="button" class="secondary" data-act="revert">Revertir "No asistió"</button></li>`).join('') || '<li class="empty">Sin inasistencias recientes.</li>';
+  $('#open-attentions').innerHTML = open.attentions.map((a) => `<li data-id="${a.id}">
+    <strong class="plate">${esc(a.plate)}</strong> <span class="status" data-status="${esc(a.status)}">${esc(a.status)}</span>
+    <p>${hour(a.hour)} · ${esc(a.vehicle)} · ${esc(a.package)}</p>
+    <label>Volver a<select>${FLOW.slice(0, FLOW.indexOf(a.status)).map((s) => `<option>${s}</option>`).join('')}</select></label>
+    <label>Motivo<input maxlength="100"></label>
+    <button type="button" class="secondary" data-act="correct">Corregir estado</button></li>`).join('') || '<li class="empty">No hay atenciones en curso.</li>';
+  $('#incidents').innerHTML = incidents.incidents.map((i) => `<li>${esc(i.reason)}</li>`).join('');
+  $('#devices').innerHTML = devices.devices.map((d) => `<li data-device="${esc(d.id)}"><strong>${esc(d.id)}</strong>
+    <button type="button" class="danger" data-act="revoke">Revocar</button></li>`).join('');
+}
+const adminAction = (handler) => async (event) => {
+  if (!event.target.dataset.act) return;
+  try {
+    await handler(event.target.dataset.act, event.target.closest('li'));
+    await loadAdmin();
+  } catch (error) {
+    say(error.message, true);
+  }
+};
+$('#no-shows').addEventListener('click', adminAction(async (act, li) => {
+  const r = await call('POST', `/reservations/${li.dataset.id}/revert-no-show`);
+  say(`Reserva reactivada: puede escanearse hasta ${r.scanUntil}`);
+}));
+$('#open-attentions').addEventListener('click', adminAction(async (act, li) => {
+  await call('POST', `/attentions/${li.dataset.id}/correct`, { status: $('select', li).value, reason: $('input', li).value });
+  say('Atención corregida. El cliente fue notificado.');
+}));
+$('#devices').addEventListener('click', adminAction(async (act, li) => {
+  if (!await ask(`¿Revocar la tablet ${li.dataset.device}?`, 'Se cerrarán sus sesiones al instante.', 'Revocar')) return;
+  await call('POST', '/devices/revoke', { id: li.dataset.device });
+}));
+onSubmit('#incident-form', async ({ reason }, form) => {
+  await call('POST', '/incidents', { reason });
+  form.reset();
+  say('Incidencia registrada');
+  await loadAdmin();
+});
+onSubmit('#device-form', async ({ id }, form) => {
+  await call('POST', '/devices', { id: id.trim().toUpperCase() });
+  form.reset();
+  say('Tablet registrada');
+  await loadAdmin();
 });
 
 navigator.serviceWorker?.register('sw.js');

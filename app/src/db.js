@@ -1,4 +1,5 @@
 import { DatabaseSync } from 'node:sqlite';
+import { randomBytes } from 'node:crypto';
 
 const SCHEMA = `
 PRAGMA foreign_keys = ON;
@@ -67,6 +68,15 @@ CREATE TABLE IF NOT EXISTS idempotency (
   PRIMARY KEY (scope, key)
 );
 
+CREATE TABLE IF NOT EXISTS config (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS manual_scans (reservation_id INTEGER NOT NULL, user_id INTEGER NOT NULL, at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS corrections (
+  id INTEGER PRIMARY KEY, reservation_id INTEGER NOT NULL, kind TEXT NOT NULL, user_id INTEGER NOT NULL,
+  at INTEGER NOT NULL, reason TEXT NOT NULL, from_status TEXT, to_status TEXT
+);
+CREATE TABLE IF NOT EXISTS incidents (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, at INTEGER NOT NULL, reason TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS receipts (payment_id INTEGER PRIMARY KEY, status TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 1);
+
 -- RNF-04: fotografías y pagos guardados no se editan ni eliminan.
 CREATE TRIGGER IF NOT EXISTS photos_no_update BEFORE UPDATE ON photos BEGIN SELECT RAISE(ABORT, 'photo is immutable'); END;
 CREATE TRIGGER IF NOT EXISTS photos_no_delete BEFORE DELETE ON photos BEGIN SELECT RAISE(ABORT, 'photo is immutable'); END;
@@ -77,10 +87,30 @@ CREATE TRIGGER IF NOT EXISTS payments_no_update BEFORE UPDATE ON payments BEGIN 
 CREATE TRIGGER IF NOT EXISTS payments_no_delete BEFORE DELETE ON payments BEGIN SELECT RAISE(ABORT, 'payment is immutable'); END;
 `;
 
+// Columnas agregadas después de la primera versión (v2 de las historias de usuario).
+const COLUMNS = [
+  ['clients', 'failed_attempts', 'INTEGER NOT NULL DEFAULT 0'], ['clients', 'locked_until', 'INTEGER'],
+  ['staff', 'failed_attempts', 'INTEGER NOT NULL DEFAULT 0'], ['staff', 'locked', 'INTEGER NOT NULL DEFAULT 0'],
+  ['staff', 'temp_expires', 'INTEGER'], ['staff', 'invitation', "TEXT NOT NULL DEFAULT 'ENVIADA'"],
+  ['sessions', 'revoked', 'INTEGER NOT NULL DEFAULT 0'],
+  ['reservations', 'reverted_until', 'INTEGER'],
+  ['attentions', 'version', 'INTEGER NOT NULL DEFAULT 1'], ['attentions', 'notice', 'TEXT'],
+  ['attentions', 'notice_round', 'INTEGER NOT NULL DEFAULT 0'],
+];
+
+function migrate(db) {
+  for (const [table, column, ddl] of COLUMNS) {
+    if (!db.prepare(`PRAGMA table_info(${table})`).all().some((c) => c.name === column)) {
+      db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${ddl}`);
+    }
+  }
+}
+
 export function openDb(path = ':memory:') {
   const db = new DatabaseSync(path);
   db.exec('PRAGMA busy_timeout = 5000; PRAGMA journal_mode = WAL;');
   db.exec(SCHEMA);
+  migrate(db);
   const cache = new Map();
   const prepare = (sql) => cache.get(sql) ?? cache.set(sql, db.prepare(sql)).get(sql);
   return {
@@ -98,6 +128,15 @@ export function openDb(path = ':memory:') {
         db.exec('ROLLBACK');
         throw error;
       }
+    },
+    /** Secreto para firmar QR y tickets: se genera una vez y se conserva en la base. */
+    secret() {
+      let row = prepare("SELECT value FROM config WHERE key = 'secret'").get();
+      if (!row) {
+        prepare("INSERT OR IGNORE INTO config VALUES ('secret', ?)").run(randomBytes(32).toString('hex'));
+        row = prepare("SELECT value FROM config WHERE key = 'secret'").get();
+      }
+      return row.value;
     },
     close: () => db.close(),
   };
