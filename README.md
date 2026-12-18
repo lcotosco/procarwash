@@ -69,11 +69,3 @@ Exploratorio-SBTM-HU-Carwash.md     sesiones exploratorias
 Auditoria-HU-Carwash-v32.md         auditoría de las historias
 ```
 
-## Límites conocidos
-
-- Correo, SMS, push y servicio de boletas están **simulados**; hay que integrar los reales.
-- Las pruebas de rendimiento miden el servidor local, no producción.
-- Falta HTTPS (necesario para el Service Worker fuera de `localhost`), caducidad de sesiones y respaldo de la base.
-- El QR no se verificó con un lector físico.
-
-Las decisiones tomadas donde los requisitos no decían nada están en `app/README.md`.
