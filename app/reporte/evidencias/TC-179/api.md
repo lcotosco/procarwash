@@ -173,7 +173,7 @@ Respuesta:
 ```json
 {
   "id": 1,
-  "qr": "CW-94f6ac4ac3633912e9a158e2-bd86295e70579ac1"
+  "qr": "CW-85cf322b3fc0ba01f28174fb-e1a4835881cad26b"
 }
 ```
 
@@ -183,7 +183,7 @@ Petición:
 
 ```json
 {
-  "qr": "CW-94f6ac4ac3633912e9a158e2-bd86295e70579ac1"
+  "qr": "CW-85cf322b3fc0ba01f28174fb-e1a4835881cad26b"
 }
 ```
 

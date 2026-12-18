@@ -1,6 +1,6 @@
 # TC-111: Calcular el vuelto en el borde superior
 
-**Resultado:** Aprobado (109 ms)
+**Resultado:** Aprobado (137 ms)
 
 **Trazabilidad:** HU-06 / AC-03
 

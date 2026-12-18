@@ -1,6 +1,6 @@
 # TC-013: Responder igual con correo registrado y no registrado
 
-**Resultado:** Aprobado (26 ms)
+**Resultado:** Aprobado (22 ms)
 
 **Trazabilidad:** HU-01 / AC-08
 

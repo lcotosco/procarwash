@@ -1,0 +1,1 @@
+✔ TC-172 Rechazar el cambio de una atención "Cerrado" o "No asistió" (103.1782ms)

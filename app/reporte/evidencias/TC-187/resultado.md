@@ -1,6 +1,6 @@
 # TC-187: Respetar la hora de corte del reporte
 
-**Resultado:** Aprobado (130 ms)
+**Resultado:** Aprobado (142 ms)
 
 **Trazabilidad:** HU-07 / AC-08
 

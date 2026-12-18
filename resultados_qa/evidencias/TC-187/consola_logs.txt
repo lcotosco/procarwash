@@ -1,0 +1,1 @@
+✔ TC-187 Respetar la hora de corte del reporte (141.7445ms)

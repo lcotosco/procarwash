@@ -1,6 +1,6 @@
 # TC-002: Aceptar CE en sus longitudes límite
 
-**Resultado:** Aprobado (146 ms)
+**Resultado:** Aprobado (151 ms)
 
 **Trazabilidad:** HU-01 / AC-02
 

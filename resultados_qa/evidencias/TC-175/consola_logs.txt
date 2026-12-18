@@ -1,0 +1,1 @@
+✔ TC-175 Aplicar la ventana del QR a la búsqueda manual (130.2013ms)

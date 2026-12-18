@@ -1,0 +1,1 @@
+✔ TC-050 Registrar el ingreso con evidencia (164.5117ms)

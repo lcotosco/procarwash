@@ -1,0 +1,1 @@
+✔ TC-176 Rechazar el reescaneo fuera de la ventana tras un ingreso no guardado (68.3991ms)

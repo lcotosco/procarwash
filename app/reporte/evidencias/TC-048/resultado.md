@@ -1,6 +1,6 @@
 # TC-048: Sincronizar estados guardados sin conexión
 
-**Resultado:** Aprobado (2693 ms)
+**Resultado:** Aprobado (2757 ms)
 
 **Trazabilidad:** HU-04 / AC-04
 

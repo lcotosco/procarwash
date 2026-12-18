@@ -1,6 +1,6 @@
 # TC-172: Rechazar el cambio de una atención "Cerrado" o "No asistió"
 
-**Resultado:** Aprobado (135 ms)
+**Resultado:** Aprobado (103 ms)
 
 **Trazabilidad:** HU-04 / AC-09
 

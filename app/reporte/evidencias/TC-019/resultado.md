@@ -1,6 +1,6 @@
 # TC-019: Aceptar la tercera reserva de una franja
 
-**Resultado:** Aprobado (346 ms)
+**Resultado:** Aprobado (205 ms)
 
 **Trazabilidad:** HU-02 / AC-03
 

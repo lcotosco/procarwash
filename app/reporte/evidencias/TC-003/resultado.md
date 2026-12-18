@@ -1,6 +1,6 @@
 # TC-003: Rechazar documentos fuera de longitud
 
-**Resultado:** Aprobado (73 ms)
+**Resultado:** Aprobado (209 ms)
 
 **Trazabilidad:** HU-01 / AC-02
 

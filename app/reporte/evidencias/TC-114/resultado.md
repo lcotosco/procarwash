@@ -1,6 +1,6 @@
 # TC-114: Impedir modificar o cancelar la reserva de otro cliente
 
-**Resultado:** Aprobado (103 ms)
+**Resultado:** Aprobado (137 ms)
 
 **Trazabilidad:** HU-02 / AC-05
 

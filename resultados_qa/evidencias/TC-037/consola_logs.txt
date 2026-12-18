@@ -1,0 +1,1 @@
+✔ TC-037 Enviar SMS si el push no está permitido (76.202ms)

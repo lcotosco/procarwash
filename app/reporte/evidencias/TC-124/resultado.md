@@ -1,6 +1,6 @@
 # TC-124: Reiniciar el contador de intentos con un inicio exitoso
 
-**Resultado:** Aprobado (103 ms)
+**Resultado:** Aprobado (105 ms)
 
 **Trazabilidad:** HU-01 / AC-10
 

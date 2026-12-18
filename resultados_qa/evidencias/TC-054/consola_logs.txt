@@ -1,0 +1,1 @@
+✔ TC-054 Crear una sola atención ante escaneo en dos tablets (133.6548ms)

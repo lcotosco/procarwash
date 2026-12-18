@@ -1,6 +1,6 @@
 # TC-188: Deshabilitar "Generar" y mostrar "Reintente" si no hay respuesta en 15 s
 
-**Resultado:** Aprobado (15845 ms)
+**Resultado:** Aprobado (15886 ms)
 
 **Trazabilidad:** HU-07 / AC-09
 

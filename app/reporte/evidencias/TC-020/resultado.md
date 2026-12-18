@@ -1,6 +1,6 @@
 # TC-020: Rechazar la cuarta reserva de una franja
 
-**Resultado:** Aprobado (1863 ms)
+**Resultado:** Aprobado (1839 ms)
 
 **Trazabilidad:** HU-02 / AC-03
 

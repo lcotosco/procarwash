@@ -1,6 +1,6 @@
 # TC-136: Impedir alterar las notas guardadas
 
-**Resultado:** Aprobado (76 ms)
+**Resultado:** Aprobado (69 ms)
 
 **Trazabilidad:** HU-05 / AC-06
 

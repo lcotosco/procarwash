@@ -1,6 +1,6 @@
 # TC-155: Limitar la franja a los lavadores activos libres
 
-**Resultado:** Aprobado (82 ms)
+**Resultado:** Aprobado (72 ms)
 
 **Trazabilidad:** HU-02 / AC-10
 

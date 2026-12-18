@@ -1,6 +1,6 @@
 # TC-106: Crear una sola atención ante doble Guardar sin conexión
 
-**Resultado:** Aprobado (2066 ms)
+**Resultado:** Aprobado (2133 ms)
 
 **Trazabilidad:** HU-05 / AC-07
 

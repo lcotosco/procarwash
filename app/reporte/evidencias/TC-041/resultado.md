@@ -1,6 +1,6 @@
 # TC-041: Mostrar solo las atenciones asignadas
 
-**Resultado:** Aprobado (1723 ms)
+**Resultado:** Aprobado (1676 ms)
 
 **Trazabilidad:** HU-04 / AC-01
 

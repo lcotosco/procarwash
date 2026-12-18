@@ -1,6 +1,6 @@
 # TC-104: No enviar SMS si el push se entrega
 
-**Resultado:** Aprobado (69 ms)
+**Resultado:** Aprobado (67 ms)
 
 **Trazabilidad:** HU-03 / AC-03
 

@@ -1,6 +1,6 @@
 # TC-087: Bloquear funciones sin cambiar la clave temporal
 
-**Resultado:** Aprobado (81 ms)
+**Resultado:** Aprobado (72 ms)
 
 **Trazabilidad:** HU-08 / AC-04
 

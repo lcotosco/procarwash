@@ -1,6 +1,6 @@
 # TC-184: Mantener el pago si falla la emisión de la boleta
 
-**Resultado:** Aprobado (222 ms)
+**Resultado:** Aprobado (164 ms)
 
 **Trazabilidad:** HU-06 / AC-12
 

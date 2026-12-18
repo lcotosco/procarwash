@@ -1,6 +1,6 @@
 # TC-149: Reintentar el correo de recuperación si el servicio falla
 
-**Resultado:** Aprobado (14 ms)
+**Resultado:** Aprobado (13 ms)
 
 **Trazabilidad:** HU-01 / AC-13
 

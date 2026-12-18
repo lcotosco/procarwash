@@ -1,0 +1,2 @@
+✔ TC-139 Validar el rango máximo de 31 días (127.7995ms)
+✔ Informe vacío: "Sin ventas en el rango seleccionado" (complemento de TC-139 y TC-203) (116.4754ms)

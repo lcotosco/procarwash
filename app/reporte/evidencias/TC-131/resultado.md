@@ -1,6 +1,6 @@
 # TC-131: Mostrar la última hora de actualización sin conexión
 
-**Resultado:** Aprobado (5660 ms)
+**Resultado:** Aprobado (5524 ms)
 
 **Trazabilidad:** HU-03 / AC-05
 

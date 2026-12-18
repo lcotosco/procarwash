@@ -1,0 +1,1 @@
+✔ TC-118 No ofrecer un lavador inactivo (691.0691ms)

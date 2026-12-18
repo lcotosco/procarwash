@@ -1,6 +1,6 @@
 # TC-110: Consultar las reservas propias
 
-**Resultado:** Aprobado (1012 ms)
+**Resultado:** Aprobado (871 ms)
 
 **Trazabilidad:** HU-02 / AC-08
 

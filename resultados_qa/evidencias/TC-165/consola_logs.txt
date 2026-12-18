@@ -1,0 +1,1 @@
+✔ TC-165 Mostrar cada cambio de estado en la app en 5 s o menos (621.3142ms)

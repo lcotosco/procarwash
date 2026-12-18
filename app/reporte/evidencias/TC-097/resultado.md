@@ -1,6 +1,6 @@
 # TC-097: Cancelar la reserva sin lavador libre
 
-**Resultado:** Aprobado (113 ms)
+**Resultado:** Aprobado (116 ms)
 
 **Trazabilidad:** HU-08 / AC-08
 

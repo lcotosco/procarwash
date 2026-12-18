@@ -1,6 +1,6 @@
 # TC-129: Ofrecer otra franja si no hay lavador libre
 
-**Resultado:** Aprobado (60 ms)
+**Resultado:** Aprobado (55 ms)
 
 **Trazabilidad:** HU-02 / AC-04
 

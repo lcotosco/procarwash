@@ -1,0 +1,1 @@
+✔ TC-122 Conservar el QR de una reserva reasignada (94.4141ms)

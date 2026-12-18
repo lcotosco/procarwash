@@ -1,6 +1,6 @@
 # TC-036: Entregar push dentro del SLA
 
-**Resultado:** Aprobado (964 ms)
+**Resultado:** Aprobado (1072 ms)
 
 **Trazabilidad:** HU-03 / AC-02
 

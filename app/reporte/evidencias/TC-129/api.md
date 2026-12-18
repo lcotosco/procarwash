@@ -85,7 +85,7 @@ Respuesta:
 ```json
 {
   "id": 1,
-  "qr": "CW-a94bc3661a07a2490d7f1ee2-9a02d0af15cf958c"
+  "qr": "CW-67e62b412b1ed2446f9017bc-3e5047489396c91a"
 }
 ```
 

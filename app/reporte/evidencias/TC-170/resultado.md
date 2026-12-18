@@ -1,6 +1,6 @@
 # TC-170: Quitar la marca cuando el cajero confirma que avisó al cliente
 
-**Resultado:** Aprobado (734 ms)
+**Resultado:** Aprobado (722 ms)
 
 **Trazabilidad:** HU-03 / AC-08
 

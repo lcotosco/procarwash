@@ -1,6 +1,6 @@
 # TC-062: Sincronizar el ingreso guardado sin conexión
 
-**Resultado:** Aprobado (3875 ms)
+**Resultado:** Aprobado (4657 ms)
 
 **Trazabilidad:** HU-05 / AC-07
 

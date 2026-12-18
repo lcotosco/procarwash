@@ -1,6 +1,6 @@
 # TC-130: Mostrar "No asistió" al cliente
 
-**Resultado:** Aprobado (98 ms)
+**Resultado:** Aprobado (75 ms)
 
 **Trazabilidad:** HU-02 / AC-07
 

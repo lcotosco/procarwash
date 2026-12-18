@@ -151,7 +151,7 @@ Respuesta:
 ```json
 {
   "id": 1,
-  "qr": "CW-d887c501bdaa6b0b9df8ae1a-50427241a08d13c0"
+  "qr": "CW-93086704d62e1ae716d3a43f-b1f8b32619525289"
 }
 ```
 

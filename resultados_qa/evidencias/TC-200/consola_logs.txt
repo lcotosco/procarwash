@@ -1,0 +1,1 @@
+✔ TC-200 Crear un solo usuario ante doble toque en "Registrar" (2143.9182ms)

@@ -1,0 +1,1 @@
+✔ TC-161 Revertir "No asistió" y permitir escanear 10 minutos (102.7139ms)

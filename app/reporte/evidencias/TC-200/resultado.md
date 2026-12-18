@@ -1,6 +1,6 @@
 # TC-200: Crear un solo usuario ante doble toque en "Registrar"
 
-**Resultado:** Aprobado (2052 ms)
+**Resultado:** Aprobado (2144 ms)
 
 **Trazabilidad:** HU-08 / AC-01
 

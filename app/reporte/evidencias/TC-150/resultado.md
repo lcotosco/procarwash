@@ -1,6 +1,6 @@
 # TC-150: Mostrar el error y no duplicar la cuenta si el servicio no responde
 
-**Resultado:** Aprobado (1530 ms)
+**Resultado:** Aprobado (1620 ms)
 
 **Trazabilidad:** HU-01 / AC-14
 

@@ -1,0 +1,1 @@
+✔ TC-051 Aceptar escaneo en los bordes de la ventana (112.0426ms)

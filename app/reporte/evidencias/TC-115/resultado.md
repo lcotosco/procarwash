@@ -1,6 +1,6 @@
 # TC-115: Rechazar modificación a franja llena o lavador ocupado
 
-**Resultado:** Aprobado (140 ms)
+**Resultado:** Aprobado (189 ms)
 
 **Trazabilidad:** HU-02 / AC-04
 

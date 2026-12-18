@@ -1,6 +1,6 @@
 # TC-134: Rechazar placa con formato inválido y pasar a mayúsculas
 
-**Resultado:** Aprobado (163 ms)
+**Resultado:** Aprobado (122 ms)
 
 **Trazabilidad:** HU-05 / AC-05
 

@@ -1,6 +1,6 @@
 # TC-120: No duplicar el aviso si el push responde tarde
 
-**Resultado:** Aprobado (68 ms)
+**Resultado:** Aprobado (117 ms)
 
 **Trazabilidad:** HU-03 / AC-03
 

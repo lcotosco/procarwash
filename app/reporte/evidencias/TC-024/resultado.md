@@ -1,6 +1,6 @@
 # TC-024: Impedir elegir un lavador ocupado
 
-**Resultado:** Aprobado (670 ms)
+**Resultado:** Aprobado (699 ms)
 
 **Trazabilidad:** HU-02 / AC-04
 

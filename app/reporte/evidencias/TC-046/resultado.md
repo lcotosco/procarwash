@@ -1,6 +1,6 @@
 # TC-046: No persistir un estado sin Guardar
 
-**Resultado:** Aprobado (1163 ms)
+**Resultado:** Aprobado (1179 ms)
 
 **Trazabilidad:** HU-04 / AC-03
 

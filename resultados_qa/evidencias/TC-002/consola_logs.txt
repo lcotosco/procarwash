@@ -1,0 +1,1 @@
+✔ TC-002 Aceptar CE en sus longitudes límite (151.0138ms)

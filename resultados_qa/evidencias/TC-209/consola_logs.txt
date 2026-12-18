@@ -1,0 +1,1 @@
+✔ TC-209 Rechazar la reversión de "No asistió" hecha por un rol distinto del administrador (80.8439ms)

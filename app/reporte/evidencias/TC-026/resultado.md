@@ -1,6 +1,6 @@
 # TC-026: Asignar un lavador una sola vez ante concurrencia
 
-**Resultado:** Aprobado (95 ms)
+**Resultado:** Aprobado (118 ms)
 
 **Trazabilidad:** HU-02 / AC-04
 

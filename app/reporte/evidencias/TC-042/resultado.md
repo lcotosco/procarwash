@@ -1,6 +1,6 @@
 # TC-042: Bloquear el ingreso desde un dispositivo no reconocido
 
-**Resultado:** Aprobado (107 ms)
+**Resultado:** Aprobado (92 ms)
 
 **Trazabilidad:** HU-04 / AC-01
 

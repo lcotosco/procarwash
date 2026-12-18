@@ -1,6 +1,6 @@
 # TC-165: Mostrar cada cambio de estado en la app en 5 s o menos
 
-**Resultado:** Aprobado (674 ms)
+**Resultado:** Aprobado (621 ms)
 
 **Trazabilidad:** HU-03 / AC-07
 

@@ -1,6 +1,6 @@
 # TC-077: Calcular las comisiones por tipo de vehículo
 
-**Resultado:** Aprobado (514 ms)
+**Resultado:** Aprobado (540 ms)
 
 **Trazabilidad:** HU-07 / AC-03
 

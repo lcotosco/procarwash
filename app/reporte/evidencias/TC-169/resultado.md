@@ -1,6 +1,6 @@
 # TC-169: Quitar la marca al cobrar
 
-**Resultado:** Aprobado (114 ms)
+**Resultado:** Aprobado (105 ms)
 
 **Trazabilidad:** HU-03 / AC-08
 

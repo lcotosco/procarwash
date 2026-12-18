@@ -1,0 +1,1 @@
+✔ TC-186 Mostrar la cantidad de atenciones pagadas por lavador (148.7984ms)

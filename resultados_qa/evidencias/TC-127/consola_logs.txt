@@ -1,0 +1,1 @@
+✔ TC-127 Validar longitud máxima de nombre, apellidos y correo (52.2897ms)

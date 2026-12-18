@@ -1,6 +1,6 @@
 # TC-137: Reimprimir la boleta sin anular el pago
 
-**Resultado:** Aprobado (226 ms)
+**Resultado:** Aprobado (223 ms)
 
 **Trazabilidad:** HU-06 / AC-06
 

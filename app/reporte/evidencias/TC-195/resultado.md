@@ -1,6 +1,6 @@
 # TC-195: Rechazar la corrección de una atención "Cerrado" o hacia un estado posterior
 
-**Resultado:** Aprobado (149 ms)
+**Resultado:** Aprobado (159 ms)
 
 **Trazabilidad:** HU-08 / AC-15
 

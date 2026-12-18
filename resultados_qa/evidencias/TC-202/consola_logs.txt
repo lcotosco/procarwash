@@ -1,0 +1,1 @@
+✔ TC-202 Mantener el bloqueo del trabajador pasada 1 hora (70.1271ms)

@@ -1,0 +1,1 @@
+✔ TC-026 Asignar un lavador una sola vez ante concurrencia (118.3962ms)

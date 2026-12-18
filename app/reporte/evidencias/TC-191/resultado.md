@@ -1,6 +1,6 @@
 # TC-191: Rechazar como trabajador el documento de un cliente
 
-**Resultado:** Aprobado (44 ms)
+**Resultado:** Aprobado (60 ms)
 
 **Trazabilidad:** HU-08 / AC-13
 

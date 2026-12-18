@@ -151,7 +151,7 @@ Respuesta:
 ```json
 {
   "id": 1,
-  "qr": "CW-c1aa9aa9fdf67de3f856904b-15b0768265735ef1"
+  "qr": "CW-4febc201458d9af4c2baa645-b1a2d9d0ecd3ced5"
 }
 ```
 
@@ -161,7 +161,7 @@ Petición:
 
 ```json
 {
-  "qr": "CW-c1aa9aa9fdf67de3f856904b-15b0768265735ef1"
+  "qr": "CW-4febc201458d9af4c2baa645-b1a2d9d0ecd3ced5"
 }
 ```
 

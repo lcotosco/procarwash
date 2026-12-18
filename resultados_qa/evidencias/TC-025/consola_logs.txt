@@ -1,0 +1,1 @@
+✔ TC-025 Exigir la selección de lavador (108.4349ms)

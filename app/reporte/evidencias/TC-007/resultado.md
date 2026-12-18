@@ -1,6 +1,6 @@
 # TC-007: Rechazar celular o correo con formato inválido
 
-**Resultado:** Aprobado (37 ms)
+**Resultado:** Aprobado (36 ms)
 
 **Trazabilidad:** HU-01 / AC-04
 

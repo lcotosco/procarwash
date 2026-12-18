@@ -1,6 +1,6 @@
 # TC-063: Calcular las 6 tarifas
 
-**Resultado:** Aprobado (2432 ms)
+**Resultado:** Aprobado (3324 ms)
 
 **Trazabilidad:** HU-06 / AC-01
 

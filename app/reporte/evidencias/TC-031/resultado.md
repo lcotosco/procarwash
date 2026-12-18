@@ -1,6 +1,6 @@
 # TC-031: Marcar inasistencia después de 10 minutos
 
-**Resultado:** Aprobado (79 ms)
+**Resultado:** Aprobado (86 ms)
 
 **Trazabilidad:** HU-02 / AC-07
 

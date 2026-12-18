@@ -1,0 +1,1 @@
+✔ TC-030 Invalidar el QR al cancelar (136.7317ms)

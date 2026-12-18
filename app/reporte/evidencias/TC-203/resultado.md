@@ -1,6 +1,6 @@
 # TC-203: Rechazar fechas futuras en el reporte
 
-**Resultado:** Aprobado (141 ms)
+**Resultado:** Aprobado (122 ms)
 
 **Trazabilidad:** HU-07 / AC-03
 

@@ -1,0 +1,1 @@
+✔ TC-206 Elegir la reserva correcta cuando el cliente tiene dos a la misma hora (143.5818ms)

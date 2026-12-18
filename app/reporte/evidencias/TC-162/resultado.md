@@ -1,6 +1,6 @@
 # TC-162: Impedir revertir una atención "Cerrado"
 
-**Resultado:** Aprobado (109 ms)
+**Resultado:** Aprobado (100 ms)
 
 **Trazabilidad:** HU-02 / AC-13
 

@@ -1,0 +1,1 @@
+✔ TC-079 Cuadrar los totales por todas las vistas (168.5929ms)

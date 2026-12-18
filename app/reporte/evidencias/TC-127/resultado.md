@@ -1,6 +1,6 @@
 # TC-127: Validar longitud máxima de nombre, apellidos y correo
 
-**Resultado:** Aprobado (70 ms)
+**Resultado:** Aprobado (52 ms)
 
 **Trazabilidad:** HU-01 / AC-03
 

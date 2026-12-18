@@ -1,6 +1,6 @@
 # TC-070: Rechazar cobro antes de terminar el lavado
 
-**Resultado:** Aprobado (102 ms)
+**Resultado:** Aprobado (110 ms)
 
 **Trazabilidad:** HU-06 / AC-04
 

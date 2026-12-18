@@ -1,6 +1,6 @@
 # TC-021: Rechazar la tercera reserva diaria del cliente
 
-**Resultado:** Aprobado (93 ms)
+**Resultado:** Aprobado (94 ms)
 
 **Trazabilidad:** HU-02 / AC-03
 

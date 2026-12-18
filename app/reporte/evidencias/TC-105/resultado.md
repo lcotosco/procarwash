@@ -1,6 +1,6 @@
 # TC-105: Enviar SMS si el push no responde
 
-**Resultado:** Aprobado (63 ms)
+**Resultado:** Aprobado (110 ms)
 
 **Trazabilidad:** HU-03 / AC-03
 

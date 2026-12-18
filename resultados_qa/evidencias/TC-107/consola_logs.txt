@@ -1,0 +1,1 @@
+✔ TC-107 Permitir el reescaneo tras un ingreso abandonado (1938.3224ms)

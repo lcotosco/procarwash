@@ -1,6 +1,6 @@
 # TC-090: Impedir autorrecuperación a trabajadores
 
-**Resultado:** Aprobado (66 ms)
+**Resultado:** Aprobado (75 ms)
 
 **Trazabilidad:** HU-08 / AC-05
 

@@ -1,0 +1,1 @@
+✔ TC-087 Bloquear funciones sin cambiar la clave temporal (72.3396ms)

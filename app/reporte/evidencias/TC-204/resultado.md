@@ -1,6 +1,6 @@
 # TC-204: Permitir el inicio de sesión de un cliente desde un dispositivo no reconocido
 
-**Resultado:** Aprobado (35 ms)
+**Resultado:** Aprobado (51 ms)
 
 **Trazabilidad:** HU-01 / AC-07
 

@@ -1,6 +1,6 @@
 # TC-022: Permitir dos reservas en la misma hora
 
-**Resultado:** Aprobado (101 ms)
+**Resultado:** Aprobado (85 ms)
 
 **Trazabilidad:** HU-02 / AC-03
 

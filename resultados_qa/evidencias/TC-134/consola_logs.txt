@@ -1,0 +1,1 @@
+✔ TC-134 Rechazar placa con formato inválido y pasar a mayúsculas (122.4147ms)

@@ -1,0 +1,1 @@
+✔ TC-199 Crear los 2 primeros administradores y la primera tablet en la carga inicial (36.096ms)

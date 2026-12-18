@@ -1,0 +1,1 @@
+✔ TC-193 Corregir la atención a un estado anterior con registro y aviso (179.9398ms)

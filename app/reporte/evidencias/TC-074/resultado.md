@@ -1,6 +1,6 @@
 # TC-074: Consultar un solo día
 
-**Resultado:** Aprobado (124 ms)
+**Resultado:** Aprobado (115 ms)
 
 **Trazabilidad:** HU-07 / AC-02
 

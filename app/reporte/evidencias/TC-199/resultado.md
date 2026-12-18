@@ -1,6 +1,6 @@
 # TC-199: Crear los 2 primeros administradores y la primera tablet en la carga inicial
 
-**Resultado:** Aprobado (28 ms)
+**Resultado:** Aprobado (36 ms)
 
 **Trazabilidad:** HU-08 / AC-16
 

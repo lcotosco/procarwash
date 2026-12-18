@@ -1,0 +1,1 @@
+✔ TC-073 Denegar el reporte a otros roles (2808.288ms)

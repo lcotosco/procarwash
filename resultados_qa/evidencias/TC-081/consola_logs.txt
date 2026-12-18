@@ -1,0 +1,1 @@
+✔ TC-081 Registrar un lavador (1794.735ms)

@@ -1,6 +1,6 @@
 # TC-152: Mostrar junto al campo los requisitos de la contraseña y los cumplidos
 
-**Resultado:** Aprobado (534 ms)
+**Resultado:** Aprobado (497 ms)
 
 **Trazabilidad:** HU-01 / AC-16
 

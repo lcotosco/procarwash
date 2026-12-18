@@ -1,6 +1,6 @@
 # TC-100: Completar el flujo de la reserva al reporte
 
-**Resultado:** Aprobado (4372 ms)
+**Resultado:** Aprobado (4630 ms)
 
 **Trazabilidad:** HU-06 / AC-04
 

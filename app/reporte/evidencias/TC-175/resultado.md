@@ -1,6 +1,6 @@
 # TC-175: Aplicar la ventana del QR a la búsqueda manual
 
-**Resultado:** Aprobado (129 ms)
+**Resultado:** Aprobado (130 ms)
 
 **Trazabilidad:** HU-05 / AC-08
 

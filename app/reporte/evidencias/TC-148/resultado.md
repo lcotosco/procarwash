@@ -1,6 +1,6 @@
 # TC-148: Cerrar las sesiones abiertas al cambiar la contraseña
 
-**Resultado:** Aprobado (72 ms)
+**Resultado:** Aprobado (71 ms)
 
 **Trazabilidad:** HU-01 / AC-13
 

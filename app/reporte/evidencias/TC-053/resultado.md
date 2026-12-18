@@ -1,6 +1,6 @@
 # TC-053: Rechazar QR reutilizado
 
-**Resultado:** Aprobado (106 ms)
+**Resultado:** Aprobado (91 ms)
 
 **Trazabilidad:** HU-05 / AC-03
 

@@ -1,6 +1,6 @@
 # TC-075: Rechazar inicio mayor que fin
 
-**Resultado:** Aprobado (137 ms)
+**Resultado:** Aprobado (145 ms)
 
 **Trazabilidad:** HU-07 / AC-02
 

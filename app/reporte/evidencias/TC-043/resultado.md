@@ -1,6 +1,6 @@
 # TC-043: Avanzar en la secuencia completa
 
-**Resultado:** Aprobado (165 ms)
+**Resultado:** Aprobado (125 ms)
 
 **Trazabilidad:** HU-04 / AC-02
 

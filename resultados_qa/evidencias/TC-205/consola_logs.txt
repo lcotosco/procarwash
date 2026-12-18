@@ -1,0 +1,1 @@
+✔ TC-205 Bloquear el ingreso de recepcionista, cajero y administrador desde una tablet no reconocida (77.9705ms)

@@ -1,6 +1,6 @@
 # TC-055: Exigir la placa
 
-**Resultado:** Aprobado (895 ms)
+**Resultado:** Aprobado (862 ms)
 
 **Trazabilidad:** HU-05 / AC-04
 

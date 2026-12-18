@@ -1,6 +1,6 @@
 # TC-196: Denegar la corrección a otros roles y exigir motivo
 
-**Resultado:** Aprobado (127 ms)
+**Resultado:** Aprobado (135 ms)
 
 **Trazabilidad:** HU-08 / AC-15
 

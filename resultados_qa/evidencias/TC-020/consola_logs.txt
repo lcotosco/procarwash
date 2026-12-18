@@ -1,0 +1,1 @@
+✔ TC-020 Rechazar la cuarta reserva de una franja (1838.9263ms)

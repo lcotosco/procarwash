@@ -1,0 +1,1 @@
+✔ UX-03 Caja muestra el vuelto o el faltante mientras se escribe (697.6652ms)

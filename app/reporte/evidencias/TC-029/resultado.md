@@ -1,6 +1,6 @@
 # TC-029: Invalidar el QR anterior al modificar
 
-**Resultado:** Aprobado (85 ms)
+**Resultado:** Aprobado (100 ms)
 
 **Trazabilidad:** HU-02 / AC-06
 

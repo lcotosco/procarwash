@@ -1,6 +1,6 @@
 # TC-072: Impedir anular o editar un pago
 
-**Resultado:** Aprobado (153 ms)
+**Resultado:** Aprobado (164 ms)
 
 **Trazabilidad:** HU-06 / AC-05
 

@@ -195,7 +195,7 @@ Respuesta:
 ```json
 {
   "id": 1,
-  "qr": "CW-06f1efed1210e58c30e3b68f-bf21404c78644509"
+  "qr": "CW-bec7dd4cb704fd1610bfc45c-d511af69128ce8fe"
 }
 ```
 
@@ -205,7 +205,7 @@ Petición:
 
 ```json
 {
-  "qr": "CW-06f1efed1210e58c30e3b68f-bf21404c78644509"
+  "qr": "CW-bec7dd4cb704fd1610bfc45c-d511af69128ce8fe"
 }
 ```
 
@@ -327,7 +327,7 @@ Respuesta:
 ```json
 {
   "id": 2,
-  "qr": "CW-cff240f1e559dcb44e3b1ddd-e1b1b8f2154ef75c"
+  "qr": "CW-dcc872cc50d1235964d50692-fb5bd3f66e0d2c28"
 }
 ```
 
@@ -337,7 +337,7 @@ Petición:
 
 ```json
 {
-  "qr": "CW-cff240f1e559dcb44e3b1ddd-e1b1b8f2154ef75c"
+  "qr": "CW-dcc872cc50d1235964d50692-fb5bd3f66e0d2c28"
 }
 ```
 

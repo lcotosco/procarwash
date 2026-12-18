@@ -1,6 +1,6 @@
 # TC-101: Asignar la comisión al lavador tras una reasignación
 
-**Resultado:** Aprobado (143 ms)
+**Resultado:** Aprobado (126 ms)
 
 **Trazabilidad:** HU-07 / AC-03
 

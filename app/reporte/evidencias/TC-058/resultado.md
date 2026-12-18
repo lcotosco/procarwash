@@ -1,6 +1,6 @@
 # TC-058: Aceptar los máximos de fotos y nota
 
-**Resultado:** Aprobado (502 ms)
+**Resultado:** Aprobado (643 ms)
 
 **Trazabilidad:** HU-05 / AC-05
 

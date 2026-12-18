@@ -1,0 +1,1 @@
+✔ TC-166 Resincronizar el estado al reconectar la app (5153.0051ms)

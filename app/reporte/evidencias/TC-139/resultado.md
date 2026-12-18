@@ -1,6 +1,6 @@
 # TC-139: Validar el rango máximo de 31 días
 
-**Resultado:** Aprobado (142 ms)
+**Resultado:** Aprobado (128 ms)
 
 **Trazabilidad:** HU-07 / AC-03
 

@@ -1,6 +1,6 @@
 # TC-060: Rechazar formato o peso no permitido
 
-**Resultado:** Aprobado (301 ms)
+**Resultado:** Aprobado (340 ms)
 
 **Trazabilidad:** HU-05 / AC-05
 

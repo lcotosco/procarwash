@@ -1,6 +1,6 @@
 # TC-045: Impedir modificar atención ajena
 
-**Resultado:** Aprobado (236 ms)
+**Resultado:** Aprobado (302 ms)
 
 **Trazabilidad:** HU-04 / AC-02
 

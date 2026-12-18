@@ -1,0 +1,1 @@
+✔ TC-071 Registrar un solo pago ante concurrencia (143.3435ms)

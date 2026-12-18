@@ -1,6 +1,6 @@
 # TC-038: Enviar SMS si falla el proveedor de push
 
-**Resultado:** Aprobado (77 ms)
+**Resultado:** Aprobado (88 ms)
 
 **Trazabilidad:** HU-03 / AC-03
 

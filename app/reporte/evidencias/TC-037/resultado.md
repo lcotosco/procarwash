@@ -1,6 +1,6 @@
 # TC-037: Enviar SMS si el push no está permitido
 
-**Resultado:** Aprobado (55 ms)
+**Resultado:** Aprobado (76 ms)
 
 **Trazabilidad:** HU-03 / AC-03
 

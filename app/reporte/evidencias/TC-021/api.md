@@ -107,7 +107,7 @@ Respuesta:
 ```json
 {
   "id": 1,
-  "qr": "CW-2b27584195ea57e474c57ef4-01a6369b2f794c29"
+  "qr": "CW-87b36eef9b1d96556547a03a-54338d632ea57858"
 }
 ```
 
@@ -130,7 +130,7 @@ Respuesta:
 ```json
 {
   "id": 2,
-  "qr": "CW-546a35719dc09c284b7a4e20-2c4d4c39a63562d1"
+  "qr": "CW-e346745a9b45bad66e4020df-c2f82897bedb3371"
 }
 ```
 

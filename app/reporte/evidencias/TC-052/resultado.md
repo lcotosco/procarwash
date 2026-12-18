@@ -1,6 +1,6 @@
 # TC-052: Rechazar escaneo fuera de la ventana
 
-**Resultado:** Aprobado (97 ms)
+**Resultado:** Aprobado (94 ms)
 
 **Trazabilidad:** HU-05 / AC-02
 

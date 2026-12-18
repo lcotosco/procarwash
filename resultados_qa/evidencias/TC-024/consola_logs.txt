@@ -1,0 +1,1 @@
+✔ TC-024 Impedir elegir un lavador ocupado (699.1782ms)

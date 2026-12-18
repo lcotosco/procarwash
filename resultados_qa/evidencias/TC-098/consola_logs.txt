@@ -1,0 +1,1 @@
+✔ TC-098 Respetar el límite diario ante reservas simultáneas (122.6793ms)

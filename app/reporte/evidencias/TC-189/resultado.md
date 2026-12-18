@@ -1,6 +1,6 @@
 # TC-189: Bloquear al trabajador tras 3 intentos fallidos
 
-**Resultado:** Aprobado (155 ms)
+**Resultado:** Aprobado (107 ms)
 
 **Trazabilidad:** HU-08 / AC-12
 

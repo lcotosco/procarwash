@@ -1,0 +1,1 @@
+✔ TC-017 Rechazar tipo de vehículo no permitido (173.7782ms)

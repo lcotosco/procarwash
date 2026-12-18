@@ -1,6 +1,6 @@
 # TC-178: Ubicar la atención a cobrar por placa y hora de reserva
 
-**Resultado:** Aprobado (147 ms)
+**Resultado:** Aprobado (136 ms)
 
 **Trazabilidad:** HU-06 / AC-08
 

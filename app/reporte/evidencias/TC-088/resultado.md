@@ -1,6 +1,6 @@
 # TC-088: Rechazar clave nueva fuera de la política
 
-**Resultado:** Aprobado (75 ms)
+**Resultado:** Aprobado (80 ms)
 
 **Trazabilidad:** HU-08 / AC-04
 

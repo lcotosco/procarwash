@@ -1,6 +1,6 @@
 # TC-056: Validar longitud y formato de la placa
 
-**Resultado:** Aprobado (109 ms)
+**Resultado:** Aprobado (119 ms)
 
 **Trazabilidad:** HU-05 / AC-04
 

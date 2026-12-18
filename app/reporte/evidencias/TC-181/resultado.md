@@ -1,6 +1,6 @@
 # TC-181: Cancelar el diálogo de pago sin registrar el cobro
 
-**Resultado:** Aprobado (736 ms)
+**Resultado:** Aprobado (701 ms)
 
 **Trazabilidad:** HU-06 / AC-10
 

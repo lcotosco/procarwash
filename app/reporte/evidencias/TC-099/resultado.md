@@ -1,6 +1,6 @@
 # TC-099: Crear una sola reserva ante doble toque o reintento
 
-**Resultado:** Aprobado (100 ms)
+**Resultado:** Aprobado (86 ms)
 
 **Trazabilidad:** HU-02 / AC-01
 

@@ -1,6 +1,6 @@
 # TC-157: Rechazar un QR alterado
 
-**Resultado:** Aprobado (80 ms)
+**Resultado:** Aprobado (76 ms)
 
 **Trazabilidad:** HU-02 / AC-11
 

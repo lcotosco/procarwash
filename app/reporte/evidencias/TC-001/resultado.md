@@ -1,6 +1,6 @@
 # TC-001: Registrar un cliente nuevo con DNI
 
-**Resultado:** Aprobado (1626 ms)
+**Resultado:** Aprobado (1521 ms)
 
 **Trazabilidad:** HU-01 / AC-01
 

@@ -1,6 +1,6 @@
 # TC-005: Rechazar contraseña de 5 y de 9 caracteres
 
-**Resultado:** Aprobado (23 ms)
+**Resultado:** Aprobado (27 ms)
 
 **Trazabilidad:** HU-01 / AC-03
 

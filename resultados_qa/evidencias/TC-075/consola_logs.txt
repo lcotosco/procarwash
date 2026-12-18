@@ -1,0 +1,1 @@
+✔ TC-075 Rechazar inicio mayor que fin (145.4413ms)

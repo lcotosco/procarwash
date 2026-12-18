@@ -1,6 +1,6 @@
 # TC-123: Bloquear la cuenta tras 3 intentos fallidos
 
-**Resultado:** Aprobado (120 ms)
+**Resultado:** Aprobado (119 ms)
 
 **Trazabilidad:** HU-01 / AC-10
 

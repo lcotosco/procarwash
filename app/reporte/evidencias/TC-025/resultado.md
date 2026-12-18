@@ -1,6 +1,6 @@
 # TC-025: Exigir la selección de lavador
 
-**Resultado:** Aprobado (78 ms)
+**Resultado:** Aprobado (108 ms)
 
 **Trazabilidad:** HU-02 / AC-04
 

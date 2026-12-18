@@ -1,0 +1,1 @@
+✔ TC-157 Rechazar un QR alterado (76.4075ms)

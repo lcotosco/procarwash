@@ -1,0 +1,1 @@
+✔ TC-008 Rechazar documento ya registrado (67.0935ms)

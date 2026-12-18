@@ -1,6 +1,6 @@
 # TC-076: Mostrar un rango sin ventas
 
-**Resultado:** Aprobado (116 ms)
+**Resultado:** Aprobado (207 ms)
 
 **Trazabilidad:** HU-07 / AC-02
 

@@ -1,6 +1,6 @@
 # TC-069: Registrar pago, emitir boleta y cerrar
 
-**Resultado:** Aprobado (936 ms)
+**Resultado:** Aprobado (1087 ms)
 
 **Trazabilidad:** HU-06 / AC-04
 

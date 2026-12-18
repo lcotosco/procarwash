@@ -1,6 +1,6 @@
 # TC-161: Revertir "No asistió" y permitir escanear 10 minutos
 
-**Resultado:** Aprobado (112 ms)
+**Resultado:** Aprobado (103 ms)
 
 **Trazabilidad:** HU-02 / AC-13
 

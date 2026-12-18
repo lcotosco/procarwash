@@ -1,0 +1,1 @@
+✔ TC-131 Mostrar la última hora de actualización sin conexión (5523.9214ms)

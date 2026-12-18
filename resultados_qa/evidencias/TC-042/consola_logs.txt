@@ -1,0 +1,1 @@
+✔ TC-042 Bloquear el ingreso desde un dispositivo no reconocido (92.1398ms)

@@ -1,6 +1,6 @@
 # TC-108: Bloquear la baja solo con autos pendientes
 
-**Resultado:** Aprobado (237 ms)
+**Resultado:** Aprobado (255 ms)
 
 **Trazabilidad:** HU-08 / AC-08
 

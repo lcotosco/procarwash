@@ -1,0 +1,1 @@
+✔ TC-188 Deshabilitar "Generar" y mostrar "Reintente" si no hay respuesta en 15 s (15886.0306ms)

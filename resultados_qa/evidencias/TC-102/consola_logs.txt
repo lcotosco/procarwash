@@ -1,0 +1,1 @@
+✔ TC-102 No exponer contraseñas en texto plano (64.8364ms)

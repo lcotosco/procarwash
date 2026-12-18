@@ -1,6 +1,6 @@
 # TC-064: Ignorar un monto alterado por el cliente
 
-**Resultado:** Aprobado (204 ms)
+**Resultado:** Aprobado (231 ms)
 
 **Trazabilidad:** HU-06 / AC-01
 

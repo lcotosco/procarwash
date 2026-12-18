@@ -1,0 +1,1 @@
+✔ TC-101 Asignar la comisión al lavador tras una reasignación (126.0967ms)

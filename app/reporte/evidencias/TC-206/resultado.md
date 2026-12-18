@@ -1,6 +1,6 @@
 # TC-206: Elegir la reserva correcta cuando el cliente tiene dos a la misma hora
 
-**Resultado:** Aprobado (113 ms)
+**Resultado:** Aprobado (144 ms)
 
 **Trazabilidad:** HU-05 / AC-08
 

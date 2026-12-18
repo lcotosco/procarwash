@@ -1,6 +1,6 @@
 # TC-012: Rechazar contraseña incorrecta
 
-**Resultado:** Aprobado (40 ms)
+**Resultado:** Aprobado (39 ms)
 
 **Trazabilidad:** HU-01 / AC-07
 

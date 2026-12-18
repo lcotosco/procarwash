@@ -1,0 +1,1 @@
+✔ TC-070 Rechazar cobro antes de terminar el lavado (110.0197ms)

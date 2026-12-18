@@ -1,0 +1,1 @@
+✔ UX-08 El aviso de error permanece y se cierra al tocarlo (619.5214ms)

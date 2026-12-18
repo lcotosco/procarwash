@@ -1,6 +1,6 @@
 # TC-061: Impedir alterar fotografías guardadas
 
-**Resultado:** Aprobado (163 ms)
+**Resultado:** Aprobado (143 ms)
 
 **Trazabilidad:** HU-05 / AC-06
 

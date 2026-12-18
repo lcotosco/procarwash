@@ -1,0 +1,1 @@
+✔ TC-112 Aceptar clave de trabajador de 6 y de 8 caracteres (116.1829ms)

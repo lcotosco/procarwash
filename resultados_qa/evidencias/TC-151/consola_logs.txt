@@ -1,0 +1,1 @@
+✔ TC-151 Rechazar como cliente el documento de un trabajador activo o inactivo (73.6813ms)

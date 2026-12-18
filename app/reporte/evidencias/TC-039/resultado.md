@@ -1,6 +1,6 @@
 # TC-039: No duplicar el aviso ante reprocesos
 
-**Resultado:** Aprobado (68 ms)
+**Resultado:** Aprobado (60 ms)
 
 **Trazabilidad:** HU-03 / AC-03
 

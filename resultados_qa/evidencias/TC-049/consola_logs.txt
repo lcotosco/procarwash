@@ -1,0 +1,1 @@
+✔ TC-049 Denegar recepción a cajero y lavador (1389.2059ms)

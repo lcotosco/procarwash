@@ -1,6 +1,6 @@
 # TC-117: Crear una sola cuenta ante registros simultáneos
 
-**Resultado:** Aprobado (41 ms)
+**Resultado:** Aprobado (47 ms)
 
 **Trazabilidad:** HU-01 / AC-05
 

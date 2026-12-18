@@ -1,6 +1,6 @@
 # TC-047: Aplicar una vez el doble toque en Guardar
 
-**Resultado:** Aprobado (971 ms)
+**Resultado:** Aprobado (906 ms)
 
 **Trazabilidad:** HU-04 / AC-03
 

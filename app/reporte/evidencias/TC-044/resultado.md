@@ -1,6 +1,6 @@
 # TC-044: Rechazar saltos, retrocesos y cierre manual
 
-**Resultado:** Aprobado (349 ms)
+**Resultado:** Aprobado (429 ms)
 
 **Trazabilidad:** HU-04 / AC-02
 

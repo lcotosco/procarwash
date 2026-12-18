@@ -1,0 +1,1 @@
+✔ TC-004 Aceptar contraseña de 6 y de 8 caracteres (149.8106ms)

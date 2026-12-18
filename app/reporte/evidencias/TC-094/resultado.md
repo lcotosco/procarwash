@@ -1,6 +1,6 @@
 # TC-094: Revocar la sesión al dar de baja
 
-**Resultado:** Aprobado (66 ms)
+**Resultado:** Aprobado (85 ms)
 
 **Trazabilidad:** HU-08 / AC-07
 

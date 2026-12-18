@@ -1,0 +1,1 @@
+✔ TC-029 Invalidar el QR anterior al modificar (100.2899ms)

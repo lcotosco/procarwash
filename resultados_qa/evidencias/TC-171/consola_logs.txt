@@ -1,0 +1,1 @@
+✔ TC-171 Medir el SLA del push solo con la tablet sincronizada (79.4358ms)

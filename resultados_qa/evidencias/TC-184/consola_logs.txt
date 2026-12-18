@@ -1,0 +1,1 @@
+✔ TC-184 Mantener el pago si falla la emisión de la boleta (164.2347ms)

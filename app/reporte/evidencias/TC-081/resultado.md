@@ -1,6 +1,6 @@
 # TC-081: Registrar un lavador
 
-**Resultado:** Aprobado (1717 ms)
+**Resultado:** Aprobado (1795 ms)
 
 **Trazabilidad:** HU-08 / AC-01
 

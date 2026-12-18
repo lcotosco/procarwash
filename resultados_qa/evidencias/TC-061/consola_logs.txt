@@ -1,0 +1,1 @@
+✔ TC-061 Impedir alterar fotografías guardadas (142.9464ms)

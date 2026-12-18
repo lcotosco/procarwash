@@ -1,6 +1,6 @@
 # TC-080: Generar el reporte dentro del SLA
 
-**Resultado:** Aprobado (3421 ms)
+**Resultado:** Aprobado (3497 ms)
 
 **Trazabilidad:** HU-07 / AC-05
 

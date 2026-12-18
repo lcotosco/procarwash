@@ -1,6 +1,6 @@
 # TC-153: Cumplir p95 menor o igual a 2 s en registro e inicio de sesión
 
-**Resultado:** Aprobado (2971 ms)
+**Resultado:** Aprobado (2815 ms)
 
 **Trazabilidad:** HU-01 / AC-17
 

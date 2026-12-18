@@ -1,6 +1,6 @@
 # TC-085: Denegar la gestión de usuarios a otros roles
 
-**Resultado:** Aprobado (1775 ms)
+**Resultado:** Aprobado (1677 ms)
 
 **Trazabilidad:** HU-08 / AC-03
 

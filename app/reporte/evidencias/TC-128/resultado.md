@@ -1,6 +1,6 @@
 # TC-128: Exigir 3 horas de anticipación para reservar
 
-**Resultado:** Aprobado (184 ms)
+**Resultado:** Aprobado (179 ms)
 
 **Trazabilidad:** HU-02 / AC-09
 

@@ -1,6 +1,6 @@
 # TC-034: Exigir sesión para reservar
 
-**Resultado:** Aprobado (80 ms)
+**Resultado:** Aprobado (67 ms)
 
 **Trazabilidad:** HU-02 / AC-01
 

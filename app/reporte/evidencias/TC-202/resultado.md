@@ -1,6 +1,6 @@
 # TC-202: Mantener el bloqueo del trabajador pasada 1 hora
 
-**Resultado:** Aprobado (60 ms)
+**Resultado:** Aprobado (70 ms)
 
 **Trazabilidad:** HU-08 / AC-12
 

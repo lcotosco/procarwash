@@ -1,0 +1,1 @@
+✔ TC-126 Anular los enlaces anteriores al pedir uno nuevo (26.8732ms)

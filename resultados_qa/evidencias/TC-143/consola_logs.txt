@@ -1,0 +1,1 @@
+✔ TC-143 Revocar una tablet reconocida (49.684ms)

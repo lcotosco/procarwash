@@ -1,6 +1,6 @@
 # TC-023: Vender una sola vez el último cupo
 
-**Resultado:** Aprobado (153 ms)
+**Resultado:** Aprobado (164 ms)
 
 **Trazabilidad:** HU-02 / AC-03
 

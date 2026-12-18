@@ -1,6 +1,6 @@
 # TC-040: Impedir ver la atención de otro cliente
 
-**Resultado:** Aprobado (89 ms)
+**Resultado:** Aprobado (94 ms)
 
 **Trazabilidad:** HU-03 / AC-04
 

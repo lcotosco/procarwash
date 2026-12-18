@@ -1,6 +1,6 @@
 # TC-166: Resincronizar el estado al reconectar la app
 
-**Resultado:** Aprobado (4979 ms)
+**Resultado:** Aprobado (5153 ms)
 
 **Trazabilidad:** HU-03 / AC-07
 

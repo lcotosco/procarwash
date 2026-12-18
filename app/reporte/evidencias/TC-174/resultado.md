@@ -1,6 +1,6 @@
 # TC-174: Buscar la reserva por el documento del cliente
 
-**Resultado:** Aprobado (73 ms)
+**Resultado:** Aprobado (70 ms)
 
 **Trazabilidad:** HU-05 / AC-08
 

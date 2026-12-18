@@ -1,6 +1,6 @@
 # TC-084: Rechazar trabajador duplicado
 
-**Resultado:** Aprobado (55 ms)
+**Resultado:** Aprobado (71 ms)
 
 **Trazabilidad:** HU-08 / AC-02
 

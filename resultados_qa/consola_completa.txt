@@ -1,0 +1,334 @@
+
+> carwash@1.0.0 evidencias
+> node tests/run.js --evidencias
+
+✔ TC-001 Registrar un cliente nuevo con DNI (1520.6514ms)
+✔ TC-002 Aceptar CE en sus longitudes límite (151.0138ms)
+✔ TC-003 Rechazar documentos fuera de longitud (209.2061ms)
+✔ TC-004 Aceptar contraseña de 6 y de 8 caracteres (149.8106ms)
+✔ TC-005 Rechazar contraseña de 5 y de 9 caracteres (26.948ms)
+✔ TC-006 Rechazar contraseña sin letra, número o carácter especial (38.5179ms)
+✔ TC-007 Rechazar celular o correo con formato inválido (35.5041ms)
+✔ TC-008 Rechazar documento ya registrado (67.0935ms)
+✔ TC-009 Rechazar correo ya registrado en otro documento (57.4239ms)
+✔ TC-010 Crear una sola cuenta ante doble toque (585.9415ms)
+✔ TC-011 Iniciar sesión con credenciales correctas (46.5935ms)
+✔ TC-012 Rechazar contraseña incorrecta (39.0465ms)
+✔ TC-013 Responder igual con correo registrado y no registrado (22.3491ms)
+✔ TC-014 Validar vigencia del enlace de recuperación (128.774ms)
+✔ TC-015 Rechazar enlace ya utilizado (129.1576ms)
+✔ TC-102 No exponer contraseñas en texto plano (64.8364ms)
+✔ TC-113 Aceptar el enlace a los 15 minutos exactos (58.995ms)
+✔ TC-117 Crear una sola cuenta ante registros simultáneos (46.6172ms)
+✔ TC-119 Rechazar contraseña fuera de política al recuperar (63.7886ms)
+✔ TC-016 Crear reserva y obtener QR (198.4325ms)
+✔ TC-017 Rechazar tipo de vehículo no permitido (173.7782ms)
+✔ TC-018 Ofrecer solo franjas dentro del horario (215.6029ms)
+✔ TC-019 Aceptar la tercera reserva de una franja (204.6696ms)
+✔ TC-020 Rechazar la cuarta reserva de una franja (1838.9263ms)
+✔ TC-021 Rechazar la tercera reserva diaria del cliente (93.9404ms)
+✔ TC-022 Permitir dos reservas en la misma hora (84.7532ms)
+✔ TC-023 Vender una sola vez el último cupo (163.6967ms)
+✔ TC-024 Impedir elegir un lavador ocupado (699.1782ms)
+✔ TC-025 Exigir la selección de lavador (108.4349ms)
+✔ TC-026 Asignar un lavador una sola vez ante concurrencia (118.3962ms)
+✔ TC-027 Modificar justo 2 horas antes (92.457ms)
+✔ TC-028 Rechazar modificación y cancelación tardías (94.485ms)
+✔ TC-029 Invalidar el QR anterior al modificar (100.2899ms)
+✔ TC-030 Invalidar el QR al cancelar (136.7317ms)
+✔ TC-031 Marcar inasistencia después de 10 minutos (86.2467ms)
+✔ TC-033 Impedir consultar reservas de otro cliente (86.0657ms)
+✔ TC-034 Exigir sesión para reservar (67.3057ms)
+✔ TC-098 Respetar el límite diario ante reservas simultáneas (122.6793ms)
+✔ TC-099 Crear una sola reserva ante doble toque o reintento (85.5862ms)
+✔ TC-103 Cancelar justo 2 horas antes (83.2519ms)
+✔ TC-110 Consultar las reservas propias (871.4225ms)
+✔ TC-114 Impedir modificar o cancelar la reserva de otro cliente (136.8799ms)
+✔ TC-115 Rechazar modificación a franja llena o lavador ocupado (189.1745ms)
+✔ TC-116 Rechazar mover una reserva a una fecha con el límite diario (115.2739ms)
+✔ TC-118 No ofrecer un lavador inactivo (691.0691ms)
+✔ TC-035 Reflejar cada estado en la app del cliente (2412.9819ms)
+✔ TC-036 Entregar push dentro del SLA (1071.8481ms)
+ℹ p99 local con proveedor simulado: 3.7 ms
+✔ TC-037 Enviar SMS si el push no está permitido (76.202ms)
+✔ TC-038 Enviar SMS si falla el proveedor de push (88.0927ms)
+✔ TC-039 No duplicar el aviso ante reprocesos (60.3264ms)
+✔ TC-040 Impedir ver la atención de otro cliente (94.281ms)
+✔ TC-104 No enviar SMS si el push se entrega (66.9185ms)
+✔ TC-105 Enviar SMS si el push no responde (109.9654ms)
+✔ TC-120 No duplicar el aviso si el push responde tarde (116.9932ms)
+✔ TC-041 Mostrar solo las atenciones asignadas (1675.5213ms)
+✔ TC-042 Bloquear el ingreso desde un dispositivo no reconocido (92.1398ms)
+✔ TC-043 Avanzar en la secuencia completa (125.0318ms)
+✔ TC-044 Rechazar saltos, retrocesos y cierre manual (428.9712ms)
+✔ TC-045 Impedir modificar atención ajena (301.5864ms)
+✔ TC-046 No persistir un estado sin Guardar (1178.6149ms)
+✔ TC-047 Aplicar una vez el doble toque en Guardar (905.5142ms)
+✔ TC-048 Sincronizar estados guardados sin conexión (2757.4078ms)
+✔ TC-032 Impedir el escaneo sin conexión (2087.3408ms)
+✔ TC-049 Denegar recepción a cajero y lavador (1389.2059ms)
+✔ TC-050 Registrar el ingreso con evidencia (164.5117ms)
+✔ TC-051 Aceptar escaneo en los bordes de la ventana (112.0426ms)
+✔ TC-052 Rechazar escaneo fuera de la ventana (94.0347ms)
+✔ TC-053 Rechazar QR reutilizado (91.4346ms)
+✔ TC-054 Crear una sola atención ante escaneo en dos tablets (133.6548ms)
+✔ TC-055 Exigir la placa (861.7088ms)
+✔ TC-056 Validar longitud y formato de la placa (119.1324ms)
+✔ TC-057 Aceptar ingreso sin fotos ni nota (107.4589ms)
+✔ TC-058 Aceptar los máximos de fotos y nota (643.1963ms)
+✔ TC-059 Rechazar cantidad o nota excedida (208.0754ms)
+✔ TC-060 Rechazar formato o peso no permitido (339.6277ms)
+✔ TC-061 Impedir alterar fotografías guardadas (142.9464ms)
+✔ TC-062 Sincronizar el ingreso guardado sin conexión (4656.7448ms)
+✔ TC-106 Crear una sola atención ante doble Guardar sin conexión (2132.8354ms)
+✔ TC-107 Permitir el reescaneo tras un ingreso abandonado (1938.3224ms)
+✔ TC-109 Permitir recepción y caja al administrador (152.9097ms)
+✔ TC-063 Calcular las 6 tarifas (3324.1354ms)
+✔ TC-064 Ignorar un monto alterado por el cliente (231.1539ms)
+✔ TC-065 Denegar caja a roles no autorizados (138.7604ms)
+✔ TC-066 Cobrar con monto exacto (187.3584ms)
+✔ TC-067 Calcular el vuelto (218.5473ms)
+✔ TC-111 Calcular el vuelto en el borde superior (136.9423ms)
+✔ TC-068 Rechazar efectivo insuficiente (133.2454ms)
+✔ TC-069 Registrar pago, emitir boleta y cerrar (1087.443ms)
+✔ TC-070 Rechazar cobro antes de terminar el lavado (110.0197ms)
+✔ TC-071 Registrar un solo pago ante concurrencia (143.3435ms)
+✔ TC-072 Impedir anular o editar un pago (163.5839ms)
+✔ TC-100 Completar el flujo de la reserva al reporte (4629.7402ms)
+✔ TC-073 Denegar el reporte a otros roles (2808.288ms)
+✔ TC-074 Consultar un solo día (115.0066ms)
+✔ TC-075 Rechazar inicio mayor que fin (145.4413ms)
+✔ TC-076 Mostrar un rango sin ventas (206.6709ms)
+✔ TC-077 Calcular las comisiones por tipo de vehículo (540.4315ms)
+✔ TC-078 Excluir atenciones no pagadas (217.9032ms)
+✔ TC-079 Cuadrar los totales por todas las vistas (168.5929ms)
+✔ TC-080 Generar el reporte dentro del SLA (3496.6817ms)
+ℹ p99 local de 1000 generaciones: 7.7 ms
+✔ TC-101 Asignar la comisión al lavador tras una reasignación (126.0967ms)
+✔ TC-081 Registrar un lavador (1794.735ms)
+✔ TC-082 Rechazar alta con cero o dos roles (58.9713ms)
+✔ TC-083 Rechazar documento o correo inválidos (53.0115ms)
+✔ TC-084 Rechazar trabajador duplicado (71.203ms)
+✔ TC-085 Denegar la gestión de usuarios a otros roles (1676.7167ms)
+✔ TC-086 Cambiar la clave temporal en el primer ingreso (795.686ms)
+✔ TC-087 Bloquear funciones sin cambiar la clave temporal (72.3396ms)
+✔ TC-088 Rechazar clave nueva fuera de la política (80.1988ms)
+✔ TC-089 Restablecer clave por el administrador (122.1304ms)
+✔ TC-090 Impedir autorrecuperación a trabajadores (75.3367ms)
+✔ TC-091 Permitir baja con 3 administradores (77.0921ms)
+✔ TC-092 Impedir quedar con menos de 2 administradores (45.5345ms)
+✔ TC-093 Mantener 2 administradores ante bajas simultáneas (94.6184ms)
+✔ TC-094 Revocar la sesión al dar de baja (84.6384ms)
+✔ TC-095 Reactivar un usuario inactivo (100.9469ms)
+✔ TC-096 Reasignar la reserva a un lavador libre (123.5055ms)
+✔ TC-097 Cancelar la reserva sin lavador libre (116.2825ms)
+✔ TC-108 Bloquear la baja solo con autos pendientes (255.3281ms)
+✔ TC-112 Aceptar clave de trabajador de 6 y de 8 caracteres (116.1829ms)
+✔ TC-121 Reasignar y cancelar varias reservas en una sola baja (129.2085ms)
+✔ TC-122 Conservar el QR de una reserva reasignada (94.4141ms)
+﹣ TC-123 Bloquear la cuenta tras 3 intentos fallidos (2.547ms) # Regla aprobada el 2026-12-16; pendiente de implementar en la app (auditoría v23)
+﹣ TC-124 Reiniciar el contador de intentos con un inicio exitoso (0.165ms) # Regla aprobada el 2026-12-16; pendiente de implementar en la app (auditoría v23)
+﹣ TC-125 Limitar a 3 solicitudes de recuperación cada 24 horas (0.0866ms) # Regla aprobada el 2026-12-16; pendiente de implementar en la app (auditoría v23)
+﹣ TC-126 Anular los enlaces anteriores al pedir uno nuevo (0.0594ms) # Regla aprobada el 2026-12-16; pendiente de implementar en la app (auditoría v23)
+﹣ TC-127 Validar longitud máxima de nombre, apellidos y correo (0.0611ms) # Regla aprobada el 2026-12-16; pendiente de implementar en la app (auditoría v23)
+﹣ TC-128 Exigir 3 horas de anticipación para reservar (0.0506ms) # Regla aprobada el 2026-12-16; pendiente de implementar en la app (auditoría v23)
+﹣ TC-129 Ofrecer otra franja si no hay lavador libre (0.0539ms) # Regla aprobada el 2026-12-16; pendiente de implementar en la app (auditoría v23)
+﹣ TC-130 Mostrar "No asistió" al cliente (0.0483ms) # Regla aprobada el 2026-12-16; pendiente de implementar en la app (auditoría v23)
+﹣ TC-131 Mostrar la última hora de actualización sin conexión (0.1184ms) # Regla aprobada el 2026-12-16; pendiente de implementar en la app (auditoría v23)
+﹣ TC-132 Reintentar el SMS hasta 2 veces si el proveedor falla (0.1756ms) # Regla aprobada el 2026-12-16; pendiente de implementar en la app (auditoría v23)
+﹣ TC-133 Descartar un cambio offline que genera conflicto (0.0851ms) # Regla aprobada el 2026-12-16; pendiente de implementar en la app (auditoría v23)
+﹣ TC-134 Rechazar placa con formato inválido y pasar a mayúsculas (0.0642ms) # Regla aprobada el 2026-12-16; pendiente de implementar en la app (auditoría v23)
+﹣ TC-136 Impedir alterar las notas guardadas (0.0657ms) # Regla aprobada el 2026-12-16; pendiente de implementar en la app (auditoría v23)
+﹣ TC-137 Reimprimir la boleta sin anular el pago (0.0355ms) # Regla aprobada el 2026-12-16; pendiente de implementar en la app (auditoría v23)
+﹣ TC-138 Rechazar el cobro sin conexión y cobrar al volver la red (0.0253ms) # Regla aprobada el 2026-12-16; pendiente de implementar en la app (auditoría v23)
+﹣ TC-139 Validar el rango máximo de 31 días (0.0245ms) # Regla aprobada el 2026-12-16; pendiente de implementar en la app (auditoría v23)
+﹣ TC-140 Redondear la comisión a 2 decimales (mitad hacia arriba) (0.0222ms) # Regla aprobada el 2026-12-16; pendiente de implementar en la app (auditoría v23)
+﹣ TC-141 Vencer la clave temporal a las 48 horas (0.0205ms) # Regla aprobada el 2026-12-16; pendiente de implementar en la app (auditoría v23)
+﹣ TC-142 Reenviar los accesos si falla el correo (0.0202ms) # Regla aprobada el 2026-12-16; pendiente de implementar en la app (auditoría v23)
+﹣ TC-143 Revocar una tablet reconocida (0.0197ms) # Regla aprobada el 2026-12-16; pendiente de implementar en la app (auditoría v23)
+﹣ TC-144 Levantar el bloqueo pasada 1 hora (0.0196ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-145 Levantar el bloqueo al cambiar la contraseña con el enlace (0.0211ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-146 Enviar un correo de aviso al bloquearse la cuenta (0.0204ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-147 Mantener el bloqueo aunque la clave sea correcta (0.0197ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-148 Cerrar las sesiones abiertas al cambiar la contraseña (0.0197ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-149 Reintentar el correo de recuperación si el servicio falla (0.0205ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-150 Mostrar el error y no duplicar la cuenta si el servicio no responde (0.0198ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-151 Rechazar como cliente el documento de un trabajador activo o inactivo (0.0198ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-152 Mostrar junto al campo los requisitos de la contraseña y los cumplidos (0.0204ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-153 Cumplir p95 menor o igual a 2 s en registro e inicio de sesión (0.02ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-155 Limitar la franja a los lavadores activos libres (0.0202ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-157 Rechazar un QR alterado (0.0243ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-158 Identificar cada QR con su reserva (0.0399ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-159 Conservar la reserva original y su QR si se rechaza la modificación (0.039ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-160 Excluir las reservas canceladas del máximo diario (0.0197ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-161 Revertir "No asistió" y permitir escanear 10 minutos (0.0199ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-162 Impedir revertir una atención "Cerrado" (0.0197ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-163 Denegar la reversión de "No asistió" a otros roles (0.0198ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-164 Cumplir p95 menor o igual a 3 s al crear y modificar reservas (0.0197ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-165 Mostrar cada cambio de estado en la app en 5 s o menos (0.0193ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-166 Resincronizar el estado al reconectar la app (0.0384ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-167 Dejar el aviso en AVISO_NO_ENTREGADO si fallan los 3 envíos de SMS (0.0542ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-168 Marcar en caja "⚠ Cliente sin notificar" (0.038ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-169 Quitar la marca al cobrar (0.0222ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-170 Quitar la marca cuando el cajero confirma que avisó al cliente (0.0203ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-171 Medir el SLA del push solo con la tablet sincronizada (0.02ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-172 Rechazar el cambio de una atención "Cerrado" o "No asistió" (0.0201ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-173 Mostrar la atención al lavador cuando recepción confirma el ingreso (0.02ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-174 Buscar la reserva por el documento del cliente (0.0218ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-175 Aplicar la ventana del QR a la búsqueda manual (0.0702ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-176 Rechazar el reescaneo fuera de la ventana tras un ingreso no guardado (0.0439ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-177 Rechazar un ingreso sin reserva de la aplicación (0.0431ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-178 Ubicar la atención a cobrar por placa y hora de reserva (0.0403ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-179 Emitir la boleta con todos sus datos (0.1818ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-180 Numerar las boletas de forma correlativa sin repetir (0.0998ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-181 Cancelar el diálogo de pago sin registrar el cobro (0.0433ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-182 Registrar la incidencia por caída superior a 5 minutos sin autorizar la entrega (0.0348ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-184 Mantener el pago si falla la emisión de la boleta (0.0257ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-185 Agrupar los pagos por día en hora de Perú (0.0199ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-186 Mostrar la cantidad de atenciones pagadas por lavador (0.0167ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-187 Respetar la hora de corte del reporte (0.0165ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-188 Deshabilitar "Generar" y mostrar "Reintente" si no hay respuesta en 15 s (0.0162ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-189 Bloquear al trabajador tras 3 intentos fallidos (0.0168ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-190 Desbloquear al trabajador restableciendo su clave (0.0169ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-191 Rechazar como trabajador el documento de un cliente (0.0299ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-192 Revertir la baja completa si falla la reasignación (0.0393ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-193 Corregir la atención a un estado anterior con registro y aviso (2.1471ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-194 Notificar de nuevo al volver a "Listo para recoger" tras una corrección (0.0735ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-195 Rechazar la corrección de una atención "Cerrado" o hacia un estado posterior (0.071ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-196 Denegar la corrección a otros roles y exigir motivo (0.0456ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-197 Registrar una tablet reconocida (0.0598ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-198 Denegar el registro de tablets a otros roles (0.0369ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-199 Crear los 2 primeros administradores y la primera tablet en la carga inicial (0.0698ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-200 Crear un solo usuario ante doble toque en "Registrar" (0.0341ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-201 Generar la clave temporal de 8 caracteres alfanuméricos (0.0343ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-202 Mantener el bloqueo del trabajador pasada 1 hora (0.0401ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-203 Rechazar fechas futuras en el reporte (0.0375ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-204 Permitir el inicio de sesión de un cliente desde un dispositivo no reconocido (0.0372ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-205 Bloquear el ingreso de recepcionista, cajero y administrador desde una tablet no reconocida (0.0401ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-206 Elegir la reserva correcta cuando el cliente tiene dos a la misma hora (0.0316ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-207 Devolver la respuesta original si el registro se procesó y la respuesta se perdió (0.0218ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-208 Emitir la boleta con documento Carnet de Extranjería (0.0203ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+﹣ TC-209 Rechazar la reversión de "No asistió" hecha por un rol distinto del administrador (0.0284ms) # Caso de la reevaluación del 2026-12-17; sin prueba automatizada ni ejecución
+✔ UX-01 Cancelar una reserva pide confirmación (1582.4452ms)
+✔ UX-02 Dar de baja y restablecer clave piden confirmación (1217.8978ms)
+✔ UX-03 Caja muestra el vuelto o el faltante mientras se escribe (697.6652ms)
+✔ UX-04 Recepción: placa, contador de nota y miniaturas (965.4232ms)
+✔ UX-05 El lavador ve la barra de avance (805.721ms)
+✔ UX-06 Reporte: rangos rápidos (1278.3587ms)
+✔ UX-07 Mostrar contraseña y requisitos de la clave nueva (559.8824ms)
+✔ UX-08 El aviso de error permanece y se cierra al tocarlo (619.5214ms)
+✔ UX-09 Sin desplazamiento horizontal en un celular de 375 px (3477.4139ms)
+✔ TC-137 Reimprimir la boleta sin anular el pago (222.7222ms)
+✔ TC-138 Rechazar el cobro sin conexión y cobrar al volver la red (1703.5083ms)
+✔ TC-178 Ubicar la atención a cobrar por placa y hora de reserva (136.3214ms)
+✔ TC-179 Emitir la boleta con todos sus datos (134.9998ms)
+✔ TC-180 Numerar las boletas de forma correlativa sin repetir (226.8769ms)
+✔ TC-181 Cancelar el diálogo de pago sin registrar el cobro (700.6368ms)
+✔ TC-182 Registrar la incidencia por caída superior a 5 minutos sin autorizar la entrega (143.9481ms)
+✔ TC-184 Mantener el pago si falla la emisión de la boleta (164.2347ms)
+✔ TC-208 Emitir la boleta con documento Carnet de Extranjería (144.533ms)
+✔ TC-139 Validar el rango máximo de 31 días (127.7995ms)
+✔ TC-140 Redondear la comisión a 2 decimales (mitad hacia arriba) (0.4277ms)
+✔ TC-185 Agrupar los pagos por día en hora de Perú (133.352ms)
+✔ TC-186 Mostrar la cantidad de atenciones pagadas por lavador (148.7984ms)
+✔ TC-187 Respetar la hora de corte del reporte (141.7445ms)
+✔ TC-188 Deshabilitar "Generar" y mostrar "Reintente" si no hay respuesta en 15 s (15886.0306ms)
+✔ TC-203 Rechazar fechas futuras en el reporte (122.3654ms)
+✔ Informe vacío: "Sin ventas en el rango seleccionado" (complemento de TC-139 y TC-203) (116.4754ms)
+✔ TC-193 Corregir la atención a un estado anterior con registro y aviso (179.9398ms)
+✔ TC-194 Notificar de nuevo al volver a "Listo para recoger" tras una corrección (124.7992ms)
+✔ TC-195 Rechazar la corrección de una atención "Cerrado" o hacia un estado posterior (159.3036ms)
+✔ TC-196 Denegar la corrección a otros roles y exigir motivo (134.9791ms)
+✔ TC-206 Elegir la reserva correcta cuando el cliente tiene dos a la misma hora (143.5818ms)
+✔ TC-123 Bloquear la cuenta tras 3 intentos fallidos (118.6548ms)
+✔ TC-124 Reiniciar el contador de intentos con un inicio exitoso (105.273ms)
+✔ TC-125 Limitar a 3 solicitudes de recuperación cada 24 horas (18.7372ms)
+✔ TC-126 Anular los enlaces anteriores al pedir uno nuevo (26.8732ms)
+✔ TC-127 Validar longitud máxima de nombre, apellidos y correo (52.2897ms)
+✔ TC-144 Levantar el bloqueo pasada 1 hora (62.3788ms)
+✔ TC-145 Levantar el bloqueo al cambiar la contraseña con el enlace (73.8717ms)
+✔ TC-146 Enviar un correo de aviso al bloquearse la cuenta (47.8174ms)
+✔ TC-147 Mantener el bloqueo aunque la clave sea correcta (49.8115ms)
+✔ TC-148 Cerrar las sesiones abiertas al cambiar la contraseña (70.5404ms)
+✔ TC-149 Reintentar el correo de recuperación si el servicio falla (13.2204ms)
+✔ TC-150 Mostrar el error y no duplicar la cuenta si el servicio no responde (1619.8424ms)
+✔ TC-151 Rechazar como cliente el documento de un trabajador activo o inactivo (73.6813ms)
+✔ TC-152 Mostrar junto al campo los requisitos de la contraseña y los cumplidos (496.5466ms)
+✔ TC-153 Cumplir p95 menor o igual a 2 s en registro e inicio de sesión (2814.6153ms)
+ℹ p95 registro 25 ms, inicio 17 ms (proveedores simulados)
+✔ TC-207 Devolver la respuesta original si el registro se procesó y la respuesta se perdió (63.6968ms)
+✔ TC-189 Bloquear al trabajador tras 3 intentos fallidos (107.1488ms)
+✔ TC-190 Desbloquear al trabajador restableciendo su clave (198.0202ms)
+✔ TC-191 Rechazar como trabajador el documento de un cliente (60.3067ms)
+Error: falla simulada
+    at Object.run (file:///C:/Users/Luis/Downloads/QA-IA/ProyectoFinal/app/src/db.js:119:41)
+    at file:///C:/Users/Luis/Downloads/QA-IA/ProyectoFinal/app/src/services/users.js:43:12
+    at Array.map (<anonymous>)
+    at releaseReservations (file:///C:/Users/Luis/Downloads/QA-IA/ProyectoFinal/app/src/services/users.js:39:20)
+    at file:///C:/Users/Luis/Downloads/QA-IA/ProyectoFinal/app/src/services/users.js:110:54
+    at Object.tx (file:///C:/Users/Luis/Downloads/QA-IA/ProyectoFinal/app/src/db.js:124:24)
+    at Object.deactivate (file:///C:/Users/Luis/Downloads/QA-IA/ProyectoFinal/app/src/services/users.js:98:25)
+    at Object.handler (file:///C:/Users/Luis/Downloads/QA-IA/ProyectoFinal/app/src/app.js:89:69)
+    at handleApi (file:///C:/Users/Luis/Downloads/QA-IA/ProyectoFinal/app/src/app.js:152:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  code: 'ERR_SQLITE_ERROR',
+  errcode: 1811,
+  errstr: 'constraint failed'
+}
+✔ TC-192 Revertir la baja completa si falla la reasignación (118.4065ms)
+✔ TC-197 Registrar una tablet reconocida (98.0736ms)
+✔ TC-198 Denegar el registro de tablets a otros roles (49.9601ms)
+✔ TC-199 Crear los 2 primeros administradores y la primera tablet en la carga inicial (36.096ms)
+✔ TC-200 Crear un solo usuario ante doble toque en "Registrar" (2143.9182ms)
+✔ Idempotencia del alta de usuarios (complemento de TC-200): la misma clave de idempotencia devuelve la respuesta original (44.984ms)
+✔ TC-201 Generar la clave temporal de 8 caracteres alfanuméricos (336.7712ms)
+✔ TC-141 Vencer la clave temporal a las 48 horas (119.4723ms)
+✔ TC-142 Reenviar los accesos si falla el correo (79.4269ms)
+✔ TC-143 Revocar una tablet reconocida (49.684ms)
+✔ TC-202 Mantener el bloqueo del trabajador pasada 1 hora (70.1271ms)
+✔ TC-204 Permitir el inicio de sesión de un cliente desde un dispositivo no reconocido (51.4899ms)
+✔ TC-205 Bloquear el ingreso de recepcionista, cajero y administrador desde una tablet no reconocida (77.9705ms)
+✔ TC-128 Exigir 3 horas de anticipación para reservar (178.836ms)
+✔ TC-129 Ofrecer otra franja si no hay lavador libre (55.1214ms)
+✔ TC-130 Mostrar "No asistió" al cliente (74.5428ms)
+✔ TC-155 Limitar la franja a los lavadores activos libres (71.9002ms)
+✔ TC-157 Rechazar un QR alterado (76.4075ms)
+✔ TC-158 Identificar cada QR con su reserva (72.8854ms)
+✔ TC-159 Conservar la reserva original y su QR si se rechaza la modificación (136.8225ms)
+✔ TC-160 Excluir las reservas canceladas del máximo diario (74.0243ms)
+✔ TC-161 Revertir "No asistió" y permitir escanear 10 minutos (102.7139ms)
+✔ TC-162 Impedir revertir una atención "Cerrado" (99.5811ms)
+✔ TC-163 Denegar la reversión de "No asistió" a otros roles (82.0654ms)
+✔ TC-209 Rechazar la reversión de "No asistió" hecha por un rol distinto del administrador (80.8439ms)
+✔ TC-164 Cumplir p95 menor o igual a 3 s al crear y modificar reservas (1344.7589ms)
+ℹ p95 creación 1 ms, modificación 1 ms (proveedores simulados)
+✔ TC-131 Mostrar la última hora de actualización sin conexión (5523.9214ms)
+✔ TC-166 Resincronizar el estado al reconectar la app (5153.0051ms)
+✔ TC-132 Reintentar el SMS hasta 2 veces si el proveedor falla (98.6442ms)
+✔ TC-167 Dejar el aviso en AVISO_NO_ENTREGADO si fallan los 3 envíos de SMS (90.1397ms)
+✔ TC-168 Marcar en caja "⚠ Cliente sin notificar" (600.3566ms)
+✔ TC-169 Quitar la marca al cobrar (104.6701ms)
+✔ TC-170 Quitar la marca cuando el cajero confirma que avisó al cliente (722.3237ms)
+✔ TC-171 Medir el SLA del push solo con la tablet sincronizada (79.4358ms)
+✔ TC-165 Mostrar cada cambio de estado en la app en 5 s o menos (621.3142ms)
+ℹ p99 local 1.3 ms (el evento en tiempo real se emite en la misma transacción)
+✔ TC-133 Descartar un cambio offline que genera conflicto (97.7912ms)
+✔ TC-172 Rechazar el cambio de una atención "Cerrado" o "No asistió" (103.1782ms)
+✔ TC-173 Mostrar la atención al lavador cuando recepción confirma el ingreso (2428.3655ms)
+✔ TC-134 Rechazar placa con formato inválido y pasar a mayúsculas (122.4147ms)
+✔ TC-136 Impedir alterar las notas guardadas (68.888ms)
+✔ TC-174 Buscar la reserva por el documento del cliente (70.1322ms)
+✔ TC-175 Aplicar la ventana del QR a la búsqueda manual (130.2013ms)
+✔ TC-176 Rechazar el reescaneo fuera de la ventana tras un ingreso no guardado (68.3991ms)
+✔ TC-177 Rechazar un ingreso sin reserva de la aplicación (81.3092ms)
+ℹ tests 299
+ℹ suites 0
+ℹ pass 216
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 83
+ℹ todo 0
+ℹ duration_ms 81242.0781
+
+Informe: reporte/Resultados.md · Aprobados 205/205, fallidos 0, no ejecutados 0, sin prueba 0
+Evidencias: reporte/evidencias/ (205 casos)

@@ -1,0 +1,1 @@
+✔ TC-195 Rechazar la corrección de una atención "Cerrado" o hacia un estado posterior (159.3036ms)

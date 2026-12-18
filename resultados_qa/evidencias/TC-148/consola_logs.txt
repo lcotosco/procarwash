@@ -1,0 +1,1 @@
+✔ TC-148 Cerrar las sesiones abiertas al cambiar la contraseña (70.5404ms)

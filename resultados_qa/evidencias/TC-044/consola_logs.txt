@@ -1,0 +1,1 @@
+✔ TC-044 Rechazar saltos, retrocesos y cierre manual (428.9712ms)

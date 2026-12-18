@@ -1,6 +1,6 @@
 # TC-158: Identificar cada QR con su reserva
 
-**Resultado:** Aprobado (91 ms)
+**Resultado:** Aprobado (73 ms)
 
 **Trazabilidad:** HU-02 / AC-11
 

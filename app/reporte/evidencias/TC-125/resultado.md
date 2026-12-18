@@ -1,6 +1,6 @@
 # TC-125: Limitar a 3 solicitudes de recuperación cada 24 horas
 
-**Resultado:** Aprobado (18 ms)
+**Resultado:** Aprobado (19 ms)
 
 **Trazabilidad:** HU-01 / AC-11
 

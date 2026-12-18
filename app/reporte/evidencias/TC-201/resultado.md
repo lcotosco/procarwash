@@ -1,6 +1,6 @@
 # TC-201: Generar la clave temporal de 8 caracteres alfanuméricos
 
-**Resultado:** Aprobado (357 ms)
+**Resultado:** Aprobado (337 ms)
 
 **Trazabilidad:** HU-08 / AC-09
 

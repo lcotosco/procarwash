@@ -1,0 +1,1 @@
+✔ TC-198 Denegar el registro de tablets a otros roles (49.9601ms)

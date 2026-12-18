@@ -1,6 +1,6 @@
 # TC-164: Cumplir p95 menor o igual a 3 s al crear y modificar reservas
 
-**Resultado:** Aprobado (1469 ms)
+**Resultado:** Aprobado (1345 ms)
 
 **Trazabilidad:** HU-02 / AC-14
 

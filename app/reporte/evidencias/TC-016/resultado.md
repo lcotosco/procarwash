@@ -1,6 +1,6 @@
 # TC-016: Crear reserva y obtener QR
 
-**Resultado:** Aprobado (189 ms)
+**Resultado:** Aprobado (198 ms)
 
 **Trazabilidad:** HU-02 / AC-01
 

@@ -1,6 +1,6 @@
 # TC-089: Restablecer clave por el administrador
 
-**Resultado:** Aprobado (135 ms)
+**Resultado:** Aprobado (122 ms)
 
 **Trazabilidad:** HU-08 / AC-05
 

@@ -1,6 +1,6 @@
 # TC-171: Medir el SLA del push solo con la tablet sincronizada
 
-**Resultado:** Aprobado (140 ms)
+**Resultado:** Aprobado (79 ms)
 
 **Trazabilidad:** HU-03 / AC-09
 

@@ -1,6 +1,6 @@
 # TC-160: Excluir las reservas canceladas del máximo diario
 
-**Resultado:** Aprobado (88 ms)
+**Resultado:** Aprobado (74 ms)
 
 **Trazabilidad:** HU-02 / AC-12
 

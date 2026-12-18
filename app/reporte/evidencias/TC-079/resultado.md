@@ -1,6 +1,6 @@
 # TC-079: Cuadrar los totales por todas las vistas
 
-**Resultado:** Aprobado (140 ms)
+**Resultado:** Aprobado (169 ms)
 
 **Trazabilidad:** HU-07 / AC-04
 

@@ -1,6 +1,6 @@
 # TC-122: Conservar el QR de una reserva reasignada
 
-**Resultado:** Aprobado (125 ms)
+**Resultado:** Aprobado (94 ms)
 
 **Trazabilidad:** HU-08 / AC-08
 

@@ -1,0 +1,1 @@
+✔ TC-092 Impedir quedar con menos de 2 administradores (45.5345ms)

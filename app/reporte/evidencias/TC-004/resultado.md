@@ -1,6 +1,6 @@
 # TC-004: Aceptar contraseña de 6 y de 8 caracteres
 
-**Resultado:** Aprobado (70 ms)
+**Resultado:** Aprobado (150 ms)
 
 **Trazabilidad:** HU-01 / AC-03
 

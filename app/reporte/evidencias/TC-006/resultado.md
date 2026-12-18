@@ -1,6 +1,6 @@
 # TC-006: Rechazar contraseña sin letra, número o carácter especial
 
-**Resultado:** Aprobado (24 ms)
+**Resultado:** Aprobado (39 ms)
 
 **Trazabilidad:** HU-01 / AC-03
 

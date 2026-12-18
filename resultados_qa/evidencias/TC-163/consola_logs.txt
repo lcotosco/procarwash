@@ -1,0 +1,1 @@
+✔ TC-163 Denegar la reversión de "No asistió" a otros roles (82.0654ms)

@@ -1,6 +1,6 @@
 # TC-027: Modificar justo 2 horas antes
 
-**Resultado:** Aprobado (75 ms)
+**Resultado:** Aprobado (92 ms)
 
 **Trazabilidad:** HU-02 / AC-05
 

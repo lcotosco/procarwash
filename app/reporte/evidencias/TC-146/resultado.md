@@ -1,6 +1,6 @@
 # TC-146: Enviar un correo de aviso al bloquearse la cuenta
 
-**Resultado:** Aprobado (56 ms)
+**Resultado:** Aprobado (48 ms)
 
 **Trazabilidad:** HU-01 / AC-12
 

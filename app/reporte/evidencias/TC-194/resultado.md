@@ -1,6 +1,6 @@
 # TC-194: Notificar de nuevo al volver a "Listo para recoger" tras una corrección
 
-**Resultado:** Aprobado (136 ms)
+**Resultado:** Aprobado (125 ms)
 
 **Trazabilidad:** HU-08 / AC-15
 

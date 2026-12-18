@@ -1,6 +1,6 @@
 # TC-086: Cambiar la clave temporal en el primer ingreso
 
-**Resultado:** Aprobado (731 ms)
+**Resultado:** Aprobado (796 ms)
 
 **Trazabilidad:** HU-08 / AC-04
 

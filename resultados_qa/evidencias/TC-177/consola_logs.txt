@@ -1,0 +1,1 @@
+✔ TC-177 Rechazar un ingreso sin reserva de la aplicación (81.3092ms)

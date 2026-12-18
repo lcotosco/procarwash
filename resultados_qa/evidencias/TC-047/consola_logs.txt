@@ -1,0 +1,1 @@
+✔ TC-047 Aplicar una vez el doble toque en Guardar (905.5142ms)

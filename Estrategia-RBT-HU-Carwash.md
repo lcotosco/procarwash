@@ -267,7 +267,7 @@
 | Caso | Observación | Acción sugerida |
 |---|---|---|
 | TC-107 | La corrida previa lo marcó "Aprobado" con la regla anterior (QR consumido). Con la regla del 2026-12-17 no hay evidencia. | Reejecutarlo; el propio caso anticipa que fallará hasta corregir el QR. |
-| TC-153, 164, 165, 036, 080 | Los SLA (p95 y p99) solo se pueden validar en un entorno de carga; en local con proveedores simulados dan milisegundos. | Ejecutarlos en un entorno de carga antes de darlos por aprobados. |
+| TC-153, 164, 165, 036, 080 | Los SLA (p95 y p99) solo se pueden validar en un entorno de carga; en local con proveedores simulados dan milisegundos. | Se aceptan medidos con proveedores simulados para el GO (ver sección 6); medirlos en producción tras la salida. |
 | app/tests/pendientes.test.js | Aún lista TC-135, TC-154, TC-156 y TC-183, y los textos anteriores de TC-125, TC-128, TC-138, TC-139 y TC-140. | Actualizar el listado y regenerar Resultados.md. |
 
 ## 5. Distribución del esfuerzo y riesgo residual
@@ -281,9 +281,10 @@
 
 ## 6. Criterios de salida (Go / No-Go)
 
-- **GO:** 100% de los 43 casos P1 ejecutados y aprobados, con los 14 que hoy no tienen evidencia incluidos; 0 defectos críticos o bloqueantes abiertos; P2 con tasa de fallo de 10% o menos; los SLA medidos en un entorno de carga.
-- **NO-GO:** cualquier fallo abierto en P1, tasa de fallo en P2 mayor a 10%, casos "Reejecutar" (TC-032, TC-044, TC-052, TC-053, TC-054, TC-070, TC-092 y TC-107) sin reejecutar o SLA solo medidos con proveedores simulados.
+- **GO:** 100% de los 43 casos P1 ejecutados y aprobados, con los 14 que hoy no tienen evidencia incluidos; 0 defectos críticos o bloqueantes abiertos; P2 con tasa de fallo de 10% o menos; los SLA (TC-036, 080, 153, 164, 165 y 171) se aceptan medidos con proveedores simulados, siempre que cumplan el umbral de cada caso.
+- **NO-GO:** cualquier fallo abierto en P1, tasa de fallo en P2 mayor a 10%, o casos "Reejecutar" (TC-032, TC-044, TC-052, TC-053, TC-054, TC-070, TC-092 y TC-107) sin reejecutar.
+- **Riesgo aceptado (2026-12-17):** los SLA medidos con proveedores simulados dan milisegundos y no representan producción. Se acepta ese riesgo para el GO; se recomienda medirlos en producción durante el primer periodo de uso.
 
 ## 7. Mensaje ejecutivo para aprobación
 
-> Reevaluamos por riesgo los 205 casos del Car Wash: 43 son críticos y 90 altos, 77.25 de las 93.75 horas estimadas. De ellos, 91 casos aún no tienen evidencia de ejecución (39.9 h), entre ellos 14 críticos de seguridad de acceso, cobro y boletas, trabajo sin conexión y transacciones de baja. La corrida automatizada del 2026-12-16 aprobó 120 casos sin fallos, pero con proveedores simulados, así que no reduce el riesgo. Pedimos aprobar este alcance y ejecutar los críticos en un entorno con carga antes de la salida a producción, que exige el 100% de los críticos aprobados.
+> Reevaluamos por riesgo los 205 casos del Car Wash: 43 son críticos y 90 altos, 77.25 de las 93.75 horas estimadas. De ellos, 91 casos aún no tienen evidencia de ejecución (39.9 h), entre ellos 14 críticos de seguridad de acceso, cobro y boletas, trabajo sin conexión y transacciones de baja. La corrida automatizada del 2026-12-16 aprobó 120 casos sin fallos, pero con proveedores simulados, así que no reduce el riesgo. Pedimos aprobar este alcance. La salida a producción exige el 100% de los críticos aprobados; los SLA se aceptan medidos con proveedores simulados, con el riesgo indicado en la sección 6.

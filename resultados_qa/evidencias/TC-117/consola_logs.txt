@@ -1,0 +1,1 @@
+✔ TC-117 Crear una sola cuenta ante registros simultáneos (46.6172ms)

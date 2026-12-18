@@ -1,0 +1,1 @@
+✔ TC-056 Validar longitud y formato de la placa (119.1324ms)

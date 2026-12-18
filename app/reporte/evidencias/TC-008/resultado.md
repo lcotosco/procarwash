@@ -1,6 +1,6 @@
 # TC-008: Rechazar documento ya registrado
 
-**Resultado:** Aprobado (64 ms)
+**Resultado:** Aprobado (67 ms)
 
 **Trazabilidad:** HU-01 / AC-05
 

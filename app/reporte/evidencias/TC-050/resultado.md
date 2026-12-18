@@ -1,6 +1,6 @@
 # TC-050: Registrar el ingreso con evidencia
 
-**Resultado:** Aprobado (190 ms)
+**Resultado:** Aprobado (165 ms)
 
 **Trazabilidad:** HU-05 / AC-02
 

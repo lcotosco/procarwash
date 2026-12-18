@@ -1,6 +1,6 @@
 # TC-096: Reasignar la reserva a un lavador libre
 
-**Resultado:** Aprobado (163 ms)
+**Resultado:** Aprobado (124 ms)
 
 **Trazabilidad:** HU-08 / AC-08
 

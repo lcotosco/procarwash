@@ -1,6 +1,6 @@
 # TC-168: Marcar en caja "⚠ Cliente sin notificar"
 
-**Resultado:** Aprobado (655 ms)
+**Resultado:** Aprobado (600 ms)
 
 **Trazabilidad:** HU-03 / AC-08
 

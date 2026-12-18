@@ -1,0 +1,1 @@
+✔ TC-035 Reflejar cada estado en la app del cliente (2412.9819ms)

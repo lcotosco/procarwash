@@ -1,0 +1,1 @@
+✔ TC-132 Reintentar el SMS hasta 2 veces si el proveedor falla (98.6442ms)

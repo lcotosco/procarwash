@@ -1,0 +1,1 @@
+✔ UX-05 El lavador ve la barra de avance (805.721ms)

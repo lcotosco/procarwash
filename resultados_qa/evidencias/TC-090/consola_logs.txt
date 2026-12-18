@@ -1,0 +1,1 @@
+✔ TC-090 Impedir autorrecuperación a trabajadores (75.3367ms)

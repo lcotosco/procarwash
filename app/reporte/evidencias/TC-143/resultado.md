@@ -1,6 +1,6 @@
 # TC-143: Revocar una tablet reconocida
 
-**Resultado:** Aprobado (63 ms)
+**Resultado:** Aprobado (50 ms)
 
 **Trazabilidad:** HU-08 / AC-11
 

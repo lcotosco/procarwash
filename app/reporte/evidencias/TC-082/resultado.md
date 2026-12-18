@@ -1,6 +1,6 @@
 # TC-082: Rechazar alta con cero o dos roles
 
-**Resultado:** Aprobado (50 ms)
+**Resultado:** Aprobado (59 ms)
 
 **Trazabilidad:** HU-08 / AC-01
 

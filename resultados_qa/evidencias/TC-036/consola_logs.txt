@@ -1,0 +1,1 @@
+✔ TC-036 Entregar push dentro del SLA (1071.8481ms)

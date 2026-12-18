@@ -1,6 +1,6 @@
 # TC-057: Aceptar ingreso sin fotos ni nota
 
-**Resultado:** Aprobado (80 ms)
+**Resultado:** Aprobado (107 ms)
 
 **Trazabilidad:** HU-05 / AC-05
 

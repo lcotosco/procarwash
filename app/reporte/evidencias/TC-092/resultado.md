@@ -1,6 +1,6 @@
 # TC-092: Impedir quedar con menos de 2 administradores
 
-**Resultado:** Aprobado (74 ms)
+**Resultado:** Aprobado (46 ms)
 
 **Trazabilidad:** HU-08 / AC-06
 

@@ -1,6 +1,6 @@
 # TC-177: Rechazar un ingreso sin reserva de la aplicación
 
-**Resultado:** Aprobado (90 ms)
+**Resultado:** Aprobado (81 ms)
 
 **Trazabilidad:** HU-05 / AC-10
 

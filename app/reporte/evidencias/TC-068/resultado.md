@@ -1,6 +1,6 @@
 # TC-068: Rechazar efectivo insuficiente
 
-**Resultado:** Aprobado (100 ms)
+**Resultado:** Aprobado (133 ms)
 
 **Trazabilidad:** HU-06 / AC-03
 

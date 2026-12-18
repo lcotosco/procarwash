@@ -1,6 +1,6 @@
 # TC-035: Reflejar cada estado en la app del cliente
 
-**Resultado:** Aprobado (2446 ms)
+**Resultado:** Aprobado (2413 ms)
 
 **Trazabilidad:** HU-03 / AC-01
 

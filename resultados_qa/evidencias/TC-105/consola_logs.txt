@@ -1,0 +1,1 @@
+✔ TC-105 Enviar SMS si el push no responde (109.9654ms)

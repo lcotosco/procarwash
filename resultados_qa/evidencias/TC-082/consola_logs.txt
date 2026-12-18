@@ -1,0 +1,1 @@
+✔ TC-082 Rechazar alta con cero o dos roles (58.9713ms)

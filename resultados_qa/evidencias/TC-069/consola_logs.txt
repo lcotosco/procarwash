@@ -1,0 +1,1 @@
+✔ TC-069 Registrar pago, emitir boleta y cerrar (1087.443ms)

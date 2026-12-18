@@ -1,0 +1,1 @@
+✔ TC-068 Rechazar efectivo insuficiente (133.2454ms)

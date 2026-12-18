@@ -1,6 +1,6 @@
 # TC-095: Reactivar un usuario inactivo
 
-**Resultado:** Aprobado (116 ms)
+**Resultado:** Aprobado (101 ms)
 
 **Trazabilidad:** HU-08 / AC-07
 

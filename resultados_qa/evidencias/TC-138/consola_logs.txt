@@ -1,0 +1,1 @@
+✔ TC-138 Rechazar el cobro sin conexión y cobrar al volver la red (1703.5083ms)

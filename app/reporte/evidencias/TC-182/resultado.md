@@ -1,6 +1,6 @@
 # TC-182: Registrar la incidencia por caída superior a 5 minutos sin autorizar la entrega
 
-**Resultado:** Aprobado (181 ms)
+**Resultado:** Aprobado (144 ms)
 
 **Trazabilidad:** HU-06 / AC-11
 

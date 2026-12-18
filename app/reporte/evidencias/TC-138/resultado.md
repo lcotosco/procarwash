@@ -1,6 +1,6 @@
 # TC-138: Rechazar el cobro sin conexión y cobrar al volver la red
 
-**Resultado:** Aprobado (1780 ms)
+**Resultado:** Aprobado (1704 ms)
 
 **Trazabilidad:** HU-06 / AC-07, AC-11
 

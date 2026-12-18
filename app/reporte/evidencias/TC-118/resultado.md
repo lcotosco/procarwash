@@ -1,6 +1,6 @@
 # TC-118: No ofrecer un lavador inactivo
 
-**Resultado:** Aprobado (693 ms)
+**Resultado:** Aprobado (691 ms)
 
 **Trazabilidad:** HU-02 / AC-04
 

@@ -1,6 +1,6 @@
 # TC-067: Calcular el vuelto
 
-**Resultado:** Aprobado (121 ms)
+**Resultado:** Aprobado (219 ms)
 
 **Trazabilidad:** HU-06 / AC-03
 

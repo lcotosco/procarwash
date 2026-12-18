@@ -1,6 +1,6 @@
 # TC-078: Excluir atenciones no pagadas
 
-**Resultado:** Aprobado (180 ms)
+**Resultado:** Aprobado (218 ms)
 
 **Trazabilidad:** HU-07 / AC-03
 

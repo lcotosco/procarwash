@@ -1,6 +1,6 @@
 # TC-144: Levantar el bloqueo pasada 1 hora
 
-**Resultado:** Aprobado (65 ms)
+**Resultado:** Aprobado (62 ms)
 
 **Trazabilidad:** HU-01 / AC-12
 

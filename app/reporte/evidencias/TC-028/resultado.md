@@ -1,6 +1,6 @@
 # TC-028: Rechazar modificación y cancelación tardías
 
-**Resultado:** Aprobado (91 ms)
+**Resultado:** Aprobado (94 ms)
 
 **Trazabilidad:** HU-02 / AC-05
 

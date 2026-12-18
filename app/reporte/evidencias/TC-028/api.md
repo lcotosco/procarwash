@@ -107,7 +107,7 @@ Respuesta:
 ```json
 {
   "id": 1,
-  "qr": "CW-402b866a7c090d4c57ae9b2c-90fad0ee458c5f6b"
+  "qr": "CW-0c406d4fb3ed06138d02995c-6f0118635235a067"
 }
 ```
 
@@ -154,7 +154,7 @@ Respuesta:
   "package": "Básico",
   "washerId": 1,
   "washer": "Juan Quispe",
-  "qr": "CW-402b866a7c090d4c57ae9b2c-90fad0ee458c5f6b",
+  "qr": "CW-0c406d4fb3ed06138d02995c-6f0118635235a067",
   "updatedAt": null,
   "status": "Reservada",
   "notice": null

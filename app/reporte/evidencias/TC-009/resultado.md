@@ -1,6 +1,6 @@
 # TC-009: Rechazar correo ya registrado en otro documento
 
-**Resultado:** Aprobado (52 ms)
+**Resultado:** Aprobado (57 ms)
 
 **Trazabilidad:** HU-01 / AC-05
 

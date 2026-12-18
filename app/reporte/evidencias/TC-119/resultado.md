@@ -1,6 +1,6 @@
 # TC-119: Rechazar contraseña fuera de política al recuperar
 
-**Resultado:** Aprobado (63 ms)
+**Resultado:** Aprobado (64 ms)
 
 **Trazabilidad:** HU-01 / AC-09
 

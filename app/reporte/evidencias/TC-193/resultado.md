@@ -1,6 +1,6 @@
 # TC-193: Corregir la atención a un estado anterior con registro y aviso
 
-**Resultado:** Aprobado (124 ms)
+**Resultado:** Aprobado (180 ms)
 
 **Trazabilidad:** HU-08 / AC-15
 

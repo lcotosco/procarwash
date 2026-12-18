@@ -1,0 +1,1 @@
+✔ TC-162 Impedir revertir una atención "Cerrado" (99.5811ms)

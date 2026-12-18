@@ -1,6 +1,6 @@
 # TC-133: Descartar un cambio offline que genera conflicto
 
-**Resultado:** Aprobado (89 ms)
+**Resultado:** Aprobado (98 ms)
 
 **Trazabilidad:** HU-04 / AC-08
 

@@ -1,6 +1,6 @@
 # TC-107: Permitir el reescaneo tras un ingreso no guardado
 
-**Resultado:** Aprobado (1838 ms)
+**Resultado:** Aprobado (1938 ms)
 
 **Trazabilidad:** HU-05 / AC-09
 

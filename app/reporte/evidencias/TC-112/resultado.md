@@ -1,6 +1,6 @@
 # TC-112: Aceptar clave de trabajador de 6 y de 8 caracteres
 
-**Resultado:** Aprobado (98 ms)
+**Resultado:** Aprobado (116 ms)
 
 **Trazabilidad:** HU-08 / AC-04
 

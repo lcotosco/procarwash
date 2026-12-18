@@ -1,6 +1,6 @@
 # TC-051: Aceptar escaneo en los bordes de la ventana
 
-**Resultado:** Aprobado (125 ms)
+**Resultado:** Aprobado (112 ms)
 
 **Trazabilidad:** HU-05 / AC-02
 

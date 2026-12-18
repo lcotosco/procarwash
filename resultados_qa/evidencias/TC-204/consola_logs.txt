@@ -1,0 +1,1 @@
+✔ TC-204 Permitir el inicio de sesión de un cliente desde un dispositivo no reconocido (51.4899ms)

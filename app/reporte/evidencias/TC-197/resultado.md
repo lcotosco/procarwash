@@ -1,6 +1,6 @@
 # TC-197: Registrar una tablet reconocida
 
-**Resultado:** Aprobado (85 ms)
+**Resultado:** Aprobado (98 ms)
 
 **Trazabilidad:** HU-08 / AC-16
 

@@ -1,6 +1,6 @@
 # TC-093: Mantener 2 administradores ante bajas simultáneas
 
-**Resultado:** Aprobado (77 ms)
+**Resultado:** Aprobado (95 ms)
 
 **Trazabilidad:** HU-08 / AC-06
 

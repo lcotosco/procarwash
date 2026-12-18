@@ -1,6 +1,6 @@
 # TC-065: Denegar caja a roles no autorizados
 
-**Resultado:** Aprobado (135 ms)
+**Resultado:** Aprobado (139 ms)
 
 **Trazabilidad:** HU-06 / AC-02
 

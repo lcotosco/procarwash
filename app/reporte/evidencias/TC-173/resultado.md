@@ -1,6 +1,6 @@
 # TC-173: Mostrar la atención al lavador cuando recepción confirma el ingreso
 
-**Resultado:** Aprobado (2435 ms)
+**Resultado:** Aprobado (2428 ms)
 
 **Trazabilidad:** HU-04 / AC-10
 

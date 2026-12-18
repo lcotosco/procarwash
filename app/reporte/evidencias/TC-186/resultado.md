@@ -1,6 +1,6 @@
 # TC-186: Mostrar la cantidad de atenciones pagadas por lavador
 
-**Resultado:** Aprobado (134 ms)
+**Resultado:** Aprobado (149 ms)
 
 **Trazabilidad:** HU-07 / AC-07
 

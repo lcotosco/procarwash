@@ -1,6 +1,6 @@
 # TC-109: Permitir recepción y caja al administrador
 
-**Resultado:** Aprobado (177 ms)
+**Resultado:** Aprobado (153 ms)
 
 **Trazabilidad:** HU-05 / AC-01
 

@@ -1,6 +1,6 @@
 # TC-142: Reenviar los accesos si falla el correo
 
-**Resultado:** Aprobado (63 ms)
+**Resultado:** Aprobado (79 ms)
 
 **Trazabilidad:** HU-08 / AC-10
 

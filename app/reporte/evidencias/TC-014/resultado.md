@@ -1,6 +1,6 @@
 # TC-014: Validar vigencia del enlace de recuperación
 
-**Resultado:** Aprobado (112 ms)
+**Resultado:** Aprobado (129 ms)
 
 **Trazabilidad:** HU-01 / AC-09
 

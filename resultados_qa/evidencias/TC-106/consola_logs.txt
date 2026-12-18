@@ -1,0 +1,1 @@
+✔ TC-106 Crear una sola atención ante doble Guardar sin conexión (2132.8354ms)

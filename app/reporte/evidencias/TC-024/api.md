@@ -129,7 +129,7 @@ Respuesta:
 ```json
 {
   "id": 1,
-  "qr": "CW-0f9c6d3964811bd021e46a45-d0ab2b9f08e3db1e"
+  "qr": "CW-4e29f97b3be2689e2dd6feae-2f8d4b0bf9c0f5ce"
 }
 ```
 

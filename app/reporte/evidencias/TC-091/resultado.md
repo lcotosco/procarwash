@@ -1,6 +1,6 @@
 # TC-091: Permitir baja con 3 administradores
 
-**Resultado:** Aprobado (85 ms)
+**Resultado:** Aprobado (77 ms)
 
 **Trazabilidad:** HU-08 / AC-06
 

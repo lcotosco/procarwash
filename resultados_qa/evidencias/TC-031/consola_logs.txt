@@ -1,0 +1,1 @@
+✔ TC-031 Marcar inasistencia después de 10 minutos (86.2467ms)

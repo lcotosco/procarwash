@@ -1,6 +1,6 @@
 # TC-113: Aceptar el enlace a los 15 minutos exactos
 
-**Resultado:** Aprobado (41 ms)
+**Resultado:** Aprobado (59 ms)
 
 **Trazabilidad:** HU-01 / AC-09
 

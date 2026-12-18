@@ -1,6 +1,6 @@
 # TC-179: Emitir la boleta con todos sus datos
 
-**Resultado:** Aprobado (140 ms)
+**Resultado:** Aprobado (135 ms)
 
 **Trazabilidad:** HU-06 / AC-09
 

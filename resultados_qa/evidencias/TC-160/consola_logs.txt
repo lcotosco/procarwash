@@ -1,0 +1,1 @@
+✔ TC-160 Excluir las reservas canceladas del máximo diario (74.0243ms)

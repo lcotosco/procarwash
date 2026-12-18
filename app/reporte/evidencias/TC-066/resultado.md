@@ -1,6 +1,6 @@
 # TC-066: Cobrar con monto exacto
 
-**Resultado:** Aprobado (157 ms)
+**Resultado:** Aprobado (187 ms)
 
 **Trazabilidad:** HU-06 / AC-03
 

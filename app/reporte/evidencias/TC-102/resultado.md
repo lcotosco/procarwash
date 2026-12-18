@@ -1,6 +1,6 @@
 # TC-102: No exponer contraseñas en texto plano
 
-**Resultado:** Aprobado (45 ms)
+**Resultado:** Aprobado (65 ms)
 
 **Trazabilidad:** HU-01 / AC-01
 

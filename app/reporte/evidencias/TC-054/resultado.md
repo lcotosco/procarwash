@@ -1,6 +1,6 @@
 # TC-054: Crear una sola atención ante guardado simultáneo en dos tablets
 
-**Resultado:** Aprobado (137 ms)
+**Resultado:** Aprobado (134 ms)
 
 **Trazabilidad:** HU-05 / AC-03
 

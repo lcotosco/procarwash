@@ -1,6 +1,6 @@
 # TC-190: Desbloquear al trabajador restableciendo su clave
 
-**Resultado:** Aprobado (197 ms)
+**Resultado:** Aprobado (198 ms)
 
 **Trazabilidad:** HU-08 / AC-12
 

@@ -1,6 +1,6 @@
 # TC-141: Vencer la clave temporal a las 48 horas
 
-**Resultado:** Aprobado (97 ms)
+**Resultado:** Aprobado (119 ms)
 
 **Trazabilidad:** HU-08 / AC-09
 

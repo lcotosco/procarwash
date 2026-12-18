@@ -1,6 +1,6 @@
 # TC-167: Dejar el aviso en AVISO_NO_ENTREGADO si fallan los 3 envíos de SMS
 
-**Resultado:** Aprobado (96 ms)
+**Resultado:** Aprobado (90 ms)
 
 **Trazabilidad:** HU-03 / AC-08
 

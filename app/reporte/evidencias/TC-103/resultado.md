@@ -1,6 +1,6 @@
 # TC-103: Cancelar justo 2 horas antes
 
-**Resultado:** Aprobado (144 ms)
+**Resultado:** Aprobado (83 ms)
 
 **Trazabilidad:** HU-02 / AC-05
 

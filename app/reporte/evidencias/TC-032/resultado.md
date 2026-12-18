@@ -1,6 +1,6 @@
 # TC-032: Impedir el escaneo sin conexión
 
-**Resultado:** Aprobado (1892 ms)
+**Resultado:** Aprobado (2087 ms)
 
 **Trazabilidad:** HU-05 / AC-07
 

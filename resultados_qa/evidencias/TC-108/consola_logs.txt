@@ -1,0 +1,1 @@
+✔ TC-108 Bloquear la baja solo con autos pendientes (255.3281ms)

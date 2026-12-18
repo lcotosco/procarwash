@@ -1,6 +1,6 @@
 # TC-010: Crear una sola cuenta ante doble toque
 
-**Resultado:** Aprobado (588 ms)
+**Resultado:** Aprobado (586 ms)
 
 **Trazabilidad:** HU-01 / AC-06
 

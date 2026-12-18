@@ -1,6 +1,6 @@
 # TC-071: Registrar un solo pago ante concurrencia
 
-**Resultado:** Aprobado (120 ms)
+**Resultado:** Aprobado (143 ms)
 
 **Trazabilidad:** HU-06 / AC-05
 

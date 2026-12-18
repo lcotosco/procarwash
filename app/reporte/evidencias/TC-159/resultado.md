@@ -1,6 +1,6 @@
 # TC-159: Conservar la reserva original y su QR si se rechaza la modificación
 
-**Resultado:** Aprobado (153 ms)
+**Resultado:** Aprobado (137 ms)
 
 **Trazabilidad:** HU-02 / AC-12
 

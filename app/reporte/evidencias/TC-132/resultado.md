@@ -1,6 +1,6 @@
 # TC-132: Reintentar el SMS hasta 2 veces si el proveedor falla
 
-**Resultado:** Aprobado (98 ms)
+**Resultado:** Aprobado (99 ms)
 
 **Trazabilidad:** HU-03 / AC-06
 

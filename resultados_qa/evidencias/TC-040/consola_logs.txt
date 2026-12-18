@@ -1,0 +1,1 @@
+✔ TC-040 Impedir ver la atención de otro cliente (94.281ms)

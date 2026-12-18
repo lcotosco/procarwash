@@ -1,6 +1,6 @@
 # TC-018: Ofrecer solo franjas dentro del horario
 
-**Resultado:** Aprobado (129 ms)
+**Resultado:** Aprobado (216 ms)
 
 **Trazabilidad:** HU-02 / AC-02
 

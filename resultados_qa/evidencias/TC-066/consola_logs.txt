@@ -1,0 +1,1 @@
+✔ TC-066 Cobrar con monto exacto (187.3584ms)

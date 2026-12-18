@@ -1,0 +1,1 @@
+✔ TC-057 Aceptar ingreso sin fotos ni nota (107.4589ms)

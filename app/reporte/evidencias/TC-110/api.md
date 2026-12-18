@@ -107,7 +107,7 @@ Respuesta:
 ```json
 {
   "id": 1,
-  "qr": "CW-bc307248cf1ac3371c49a0b8-33bb1bd8631d4f1f"
+  "qr": "CW-1857dbf131ef4f1198749976-b67e0e7316dc9a1a"
 }
 ```
 
@@ -130,7 +130,7 @@ Respuesta:
 ```json
 {
   "id": 2,
-  "qr": "CW-81622ea968c26dec0ed30e41-7e4d8e9374db4af4"
+  "qr": "CW-aad4f111a666097a9f5bab0d-ce50ebff937eb301"
 }
 ```
 
@@ -175,7 +175,7 @@ Respuesta:
 ```json
 {
   "id": 3,
-  "qr": "CW-489fafc31bc1b3a559a0949c-27aa28b4b04dfd10"
+  "qr": "CW-469605ade08b0d99a35d85be-ad7c749e850f4d11"
 }
 ```
 
@@ -194,7 +194,7 @@ Respuesta:
       "package": "Básico",
       "washerId": 1,
       "washer": "Juan Quispe",
-      "qr": "CW-81622ea968c26dec0ed30e41-7e4d8e9374db4af4",
+      "qr": "CW-aad4f111a666097a9f5bab0d-ce50ebff937eb301",
       "updatedAt": null,
       "status": "Reservada",
       "notice": null
@@ -207,7 +207,7 @@ Respuesta:
       "package": "Básico",
       "washerId": 1,
       "washer": "Juan Quispe",
-      "qr": "CW-bc307248cf1ac3371c49a0b8-33bb1bd8631d4f1f",
+      "qr": "CW-1857dbf131ef4f1198749976-b67e0e7316dc9a1a",
       "updatedAt": null,
       "status": "Reservada",
       "notice": null

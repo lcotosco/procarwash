@@ -1,0 +1,45 @@
+# TC-158: estado final de la base
+
+## reservations (2)
+
+```json
+[
+  {
+    "id": 1,
+    "client_id": 1,
+    "washer_id": 1,
+    "date": "2026-12-15",
+    "hour": 11,
+    "starts_at": 1797350400000,
+    "vehicle": "Sedán",
+    "package": "Básico",
+    "status": "reservada",
+    "reverted_until": null
+  },
+  {
+    "id": 2,
+    "client_id": 1,
+    "washer_id": 2,
+    "date": "2026-12-15",
+    "hour": 11,
+    "starts_at": 1797350400000,
+    "vehicle": "Camioneta",
+    "package": "Completo",
+    "status": "reservada",
+    "reverted_until": null
+  }
+]
+```
+
+## attentions (0)
+
+```json
+[]
+```
+
+## payments (0)
+
+```json
+[]
+```
+

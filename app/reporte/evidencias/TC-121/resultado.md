@@ -1,6 +1,6 @@
 # TC-121: Reasignar y cancelar varias reservas en una sola baja
 
-**Resultado:** Aprobado (113 ms)
+**Resultado:** Aprobado (129 ms)
 
 **Trazabilidad:** HU-08 / AC-08
 

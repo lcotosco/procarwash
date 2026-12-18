@@ -1,6 +1,6 @@
 # TC-208: Emitir la boleta con documento Carnet de Extranjería
 
-**Resultado:** Aprobado (265 ms)
+**Resultado:** Aprobado (145 ms)
 
 **Trazabilidad:** HU-06 / AC-04
 

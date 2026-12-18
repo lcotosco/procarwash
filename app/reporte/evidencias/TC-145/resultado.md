@@ -1,6 +1,6 @@
 # TC-145: Levantar el bloqueo al cambiar la contraseña con el enlace
 
-**Resultado:** Aprobado (99 ms)
+**Resultado:** Aprobado (74 ms)
 
 **Trazabilidad:** HU-01 / AC-12
 

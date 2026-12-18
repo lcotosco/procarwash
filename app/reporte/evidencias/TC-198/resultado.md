@@ -1,6 +1,6 @@
 # TC-198: Denegar el registro de tablets a otros roles
 
-**Resultado:** Aprobado (38 ms)
+**Resultado:** Aprobado (50 ms)
 
 **Trazabilidad:** HU-08 / AC-16
 

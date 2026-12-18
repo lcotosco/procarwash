@@ -1,6 +1,6 @@
 # TC-030: Invalidar el QR al cancelar
 
-**Resultado:** Aprobado (120 ms)
+**Resultado:** Aprobado (137 ms)
 
 **Trazabilidad:** HU-02 / AC-06
 

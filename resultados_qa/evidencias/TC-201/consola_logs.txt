@@ -1,0 +1,1 @@
+✔ TC-201 Generar la clave temporal de 8 caracteres alfanuméricos (336.7712ms)

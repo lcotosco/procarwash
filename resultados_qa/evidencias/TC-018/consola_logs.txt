@@ -1,0 +1,1 @@
+✔ TC-018 Ofrecer solo franjas dentro del horario (215.6029ms)

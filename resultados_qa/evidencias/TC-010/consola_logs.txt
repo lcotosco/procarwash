@@ -1,0 +1,1 @@
+✔ TC-010 Crear una sola cuenta ante doble toque (585.9415ms)

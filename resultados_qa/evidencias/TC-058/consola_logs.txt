@@ -1,0 +1,1 @@
+✔ TC-058 Aceptar los máximos de fotos y nota (643.1963ms)

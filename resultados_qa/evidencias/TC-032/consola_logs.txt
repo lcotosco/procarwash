@@ -1,0 +1,1 @@
+✔ TC-032 Impedir el escaneo sin conexión (2087.3408ms)

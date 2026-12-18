@@ -1,6 +1,6 @@
 # TC-116: Rechazar mover una reserva a una fecha con el límite diario
 
-**Resultado:** Aprobado (75 ms)
+**Resultado:** Aprobado (115 ms)
 
 **Trazabilidad:** HU-02 / AC-03
 

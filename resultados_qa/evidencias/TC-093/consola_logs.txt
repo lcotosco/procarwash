@@ -1,0 +1,1 @@
+✔ TC-093 Mantener 2 administradores ante bajas simultáneas (94.6184ms)

@@ -129,7 +129,7 @@ Respuesta:
 ```json
 {
   "id": 1,
-  "qr": "CW-c0ccda75e964329d51b621e2-a98c9f5b14a68b15"
+  "qr": "CW-46a574bc197ab9f693eddaa3-aa274d7eda1eb5fc"
 }
 ```
 
@@ -174,7 +174,7 @@ Respuesta:
 ```json
 {
   "id": 2,
-  "qr": "CW-3bf7c1a170aaeab73747a306-f75399f218f569e7"
+  "qr": "CW-17931bd08ce95d268160a87b-50bb764fdcc0297d"
 }
 ```
 
@@ -197,7 +197,7 @@ Respuesta:
 ```json
 {
   "id": 3,
-  "qr": "CW-f8335d510ad0db6114198bc4-a1460787cae9d3a2"
+  "qr": "CW-0f50568ae4e677c6add05702-150a486b537185a9"
 }
 ```
 

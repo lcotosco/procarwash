@@ -1,6 +1,6 @@
 # TC-126: Anular los enlaces anteriores al pedir uno nuevo
 
-**Resultado:** Aprobado (42 ms)
+**Resultado:** Aprobado (27 ms)
 
 **Trazabilidad:** HU-01 / AC-11
 

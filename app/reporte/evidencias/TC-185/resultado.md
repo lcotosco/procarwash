@@ -1,6 +1,6 @@
 # TC-185: Agrupar los pagos por día en hora de Perú
 
-**Resultado:** Aprobado (139 ms)
+**Resultado:** Aprobado (133 ms)
 
 **Trazabilidad:** HU-07 / AC-06
 

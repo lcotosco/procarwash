@@ -1,6 +1,6 @@
 # TC-192: Revertir la baja completa si falla la reasignación
 
-**Resultado:** Aprobado (101 ms)
+**Resultado:** Aprobado (118 ms)
 
 **Trazabilidad:** HU-08 / AC-14
 

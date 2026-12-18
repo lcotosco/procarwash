@@ -1,6 +1,6 @@
 # TC-059: Rechazar cantidad o nota excedida
 
-**Resultado:** Aprobado (133 ms)
+**Resultado:** Aprobado (208 ms)
 
 **Trazabilidad:** HU-05 / AC-05
 

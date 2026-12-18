@@ -1,6 +1,6 @@
 # TC-147: Mantener el bloqueo aunque la clave sea correcta
 
-**Resultado:** Aprobado (52 ms)
+**Resultado:** Aprobado (50 ms)
 
 **Trazabilidad:** HU-01 / AC-12
 

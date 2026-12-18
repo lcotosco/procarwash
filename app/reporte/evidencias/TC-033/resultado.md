@@ -1,6 +1,6 @@
 # TC-033: Impedir consultar reservas de otro cliente
 
-**Resultado:** Aprobado (119 ms)
+**Resultado:** Aprobado (86 ms)
 
 **Trazabilidad:** HU-02 / AC-08
 

@@ -1,6 +1,6 @@
 # TC-098: Respetar el límite diario ante reservas simultáneas
 
-**Resultado:** Aprobado (96 ms)
+**Resultado:** Aprobado (123 ms)
 
 **Trazabilidad:** HU-02 / AC-03
 

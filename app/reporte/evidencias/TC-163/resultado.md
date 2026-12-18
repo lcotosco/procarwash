@@ -1,6 +1,6 @@
 # TC-163: Denegar la reversión de "No asistió" a otros roles
 
-**Resultado:** Aprobado (89 ms)
+**Resultado:** Aprobado (82 ms)
 
 **Trazabilidad:** HU-02 / AC-13
 

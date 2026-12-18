@@ -1,6 +1,6 @@
 # TC-073: Denegar el reporte a otros roles
 
-**Resultado:** Aprobado (2795 ms)
+**Resultado:** Aprobado (2808 ms)
 
 **Trazabilidad:** HU-07 / AC-01
 

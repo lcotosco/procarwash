@@ -1,0 +1,1 @@
+✔ TC-048 Sincronizar estados guardados sin conexión (2757.4078ms)

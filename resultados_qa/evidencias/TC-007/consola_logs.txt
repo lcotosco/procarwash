@@ -1,0 +1,1 @@
+✔ TC-007 Rechazar celular o correo con formato inválido (35.5041ms)

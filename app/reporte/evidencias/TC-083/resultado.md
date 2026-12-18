@@ -1,6 +1,6 @@
 # TC-083: Rechazar documento o correo inválidos
 
-**Resultado:** Aprobado (68 ms)
+**Resultado:** Aprobado (53 ms)
 
 **Trazabilidad:** HU-08 / AC-01
 

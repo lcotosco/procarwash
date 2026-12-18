@@ -1,6 +1,6 @@
 # TC-017: Rechazar tipo de vehículo no permitido
 
-**Resultado:** Aprobado (141 ms)
+**Resultado:** Aprobado (174 ms)
 
 **Trazabilidad:** HU-02 / AC-01
 

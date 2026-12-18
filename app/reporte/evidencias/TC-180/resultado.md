@@ -1,6 +1,6 @@
 # TC-180: Numerar las boletas de forma correlativa sin repetir
 
-**Resultado:** Aprobado (186 ms)
+**Resultado:** Aprobado (227 ms)
 
 **Trazabilidad:** HU-06 / AC-09
 
